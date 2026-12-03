@@ -1,0 +1,6 @@
+segment,customers,revenue_gbp,revenue_per_customer_gbp
+High-value repeat,1311,6770985.63,5164.75
+At-risk repeat,598,673641.21,1126.49
+Active repeat,933,636448.79,682.15
+Inactive one-order,847,279836.57,330.39
+Recent one-order,647,259510.97,401.1
