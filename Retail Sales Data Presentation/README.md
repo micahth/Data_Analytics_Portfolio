@@ -1,25 +1,30 @@
-# Retail Sales Data Presentation
+# Online retail SQL analysis
 
-**Question:** What do online-retail transactions show about revenue over time and by country, and what can't the data tell us?
+What do cleaned sales show about monthly revenue, repeat customers and products?
+The [analysis](SQL_ANALYSIS.md) documents the DuckDB queries, data-quality rules,
+limitations and three evidence-led recommendations. The corrected presentation is
+`google_data_analytics_capstone_powerpoint.pptx`; `results/` contains aggregate
+CSV exports. The older `R_file_for_capstone.R` is historical and does not produce
+the current analysis.
 
-**Findings:** See `google_data_analytics_capstone_powerpoint.pptx`. The script produces the underlying tables and charts; no headline numbers are asserted here until the script is re-run and checked.
-
-## Data
-
-`Online Retail.xlsx`: 541,909 line items, Dec 2010 onward (invoice-level transactions of a UK-based online retailer), columns `InvoiceNo, StockCode, Description, Quantity, InvoiceDate, UnitPrice, TotalPrice, CustomerID, Country`. This matches the public UCI "Online Retail" dataset; the exact URL, license and retrieval date were not recorded, so confirm before reuse. `TotalPrice` was added in Excel (`Quantity * UnitPrice`); the script recomputes it. The file is ~24 MB and should move to Releases or Git LFS.
-
-## Method notes
-
-- Cancellations/returns (negative `Quantity`, or invoice numbers starting with `C`) and rows with `UnitPrice <= 0` are excluded from sales figures and summarised separately.
-- "Average invoice total" is computed per invoice, not per line item.
-- Clustering is exploratory: k-means (k = 3, seeded, `nstart = 25`) on log-scaled invoice totals only. Clusters are described in `ClusterSummary`; no further interpretation is claimed.
+The source workbook contains 541,909 rows from December 2010 to December 2011
+and appears to be Chen's [UCI Online Retail dataset](https://doi.org/10.24432/C5BW33)
+(CC BY 4.0), although it has not been compared against a fresh UCI download.
+It remains committed at approximately 24 MB. Sales are gross, not net: partial
+and unmatched returns are not deducted. See the analysis for all cleaning rules.
 
 ## Run
 
-```r
-# from this folder
-install.packages(c("readxl","dplyr","ggplot2","writexl"))
-source("R_file_for_capstone.R")
+From this directory with Python 3.10+:
+
+```sh
+python -m pip install -r requirements.txt
+python run.py "Online Retail.xlsx"
+python test_model.py
+python build_presentation.py
 ```
 
-Outputs go to `outputs/` (git-ignored): `OnlineRetailSummary.xlsx`, stock-code CSVs, and PNG charts.
+The pipeline creates `outputs/retail.duckdb` and CSV exports; it refuses to
+overwrite an existing output directory. Choose a new directory with
+`--output PATH` for another run. A Tableau Public or Power BI dashboard has not
+yet been built.
