@@ -2,7 +2,22 @@
 
 **Question:** Can decision trees, random forests and KNN identify likely authorized push payment (APP) fraud in a transaction dataset?
 
-**Answer, with caveats:** The random forest performed best, with 80.9% test accuracy (see the paper). Accuracy alone is not interpretable without the fraud base rate: the script now prints the base rate and majority-class accuracy, and writes AUC, sensitivity, specificity, precision and F1 for all three models to `outputs/model_summary_test_set.csv`. Run the script and report those numbers alongside accuracy.
+**Answer, with caveats:** In the original test-set comparison, the random forest had the highest reported accuracy and AUC. The dataset contains 10,000 potential-fraud and 30,000 non-fraud records, so always predicting non-fraud would achieve 75% accuracy on a test set with the same class proportions.
+
+| Model | Test accuracy | Test ROC AUC | Test precision | Test recall |
+|---|---:|---:|---:|---:|
+| Decision tree | 0.7622 | 0.6081 | Not reported | Not reported |
+| Random forest | 0.8090 | 0.8054 | Not reported | Not reported |
+| KNN | 0.7975 | 0.7986 | Not reported | Not reported |
+
+Accuracy and AUC are from the included presentation's test-set comparison (slide 10). The paper's prose instead gives KNN AUC as 0.7896, so that value needs reconciliation. Test-set precision and recall are not reported in the paper or presentation; accuracy and AUC alone cannot establish them. The current script calculates these metrics for potential fraud and writes them to `outputs/model_summary_test_set.csv`, but its results should not be mixed with the historical figures above: it uses an 80/10/10 split rather than the presentation's stated 60/20/20 split.
+
+The paper does report validation-set confusion counts for two models. These give the following potential-fraud precision (true positives / predicted positives) and recall (true positives / actual positives); they are **not test-set results**:
+
+| Model | Validation precision | Validation recall | Source |
+|---|---:|---:|---|
+| Decision tree | 0.667 | 0.392 | Paper, figure 11: 392 true positives, 196 false positives, 608 false negatives |
+| Random forest (600 trees) | 0.662 | 0.430 | Paper, figure 12: 430 true positives, 220 false positives, 570 false negatives |
 
 Limitations:
 - Random train/validation/test split, with features measured at the same time as the label. This does not support the claim of catching scams "before they happen"; that would need a time-based split (the data has a `month` column) and a leakage audit. Neither was done.
