@@ -1,6 +1,6 @@
 # Data Analytics Portfolio
 
-Four coursework and capstone projects using **R, DuckDB SQL, Python, Excel, PowerPoint and Stata**. See [Gaps](#gaps).
+Four coursework and capstone projects using **R, DuckDB SQL, Python, Excel, PowerPoint and Stata**. 
 
 | Project | Question | Tools | Run it |
 |---|---|---|---|
@@ -23,9 +23,4 @@ The MIT license in this repo covers the **code**. Datasets are third-party or co
 
 `Online Retail.xlsx` is ~24 MB and is committed directly; it should move to Releases or Git LFS.
 
-## Gaps
-
-- No Tableau/Power BI dashboard is included yet.
-- No data dictionaries beyond the per-project READMEs.
-- No time-based validation for the fraud project (see its README).
-- FedFlix analysis was proposed in PR #1 but closed unmerged and is not part of this portfolio.
+ main
