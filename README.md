@@ -1,11 +1,11 @@
 # Data Analytics Portfolio
 
-Four coursework and capstone projects. This repo is mostly **R, Excel, PowerPoint and Stata**; it does not currently contain SQL, Python, or BI-dashboard (Tableau/Power BI) work. See [Gaps](#gaps).
+Four coursework and capstone projects using **R, DuckDB SQL, Python, Excel, PowerPoint and Stata**. 
 
 | Project | Question | Tools | Run it |
 |---|---|---|---|
 | [Authorized Push Payment Fraud](Authorized%20Push%20Payment%20Fraud%20and%20Data%20Analytics/README.md) | Can tree, random forest and KNN models flag likely APP-fraud transactions? | R | Yes (R script, relative path) |
-| [Retail Sales](Retail%20Sales%20Data%20Presentation/README.md) | What do a year of online-retail transactions show about revenue by month and country? | R, Excel | Yes (R script) |
+| [Retail Sales](Retail%20Sales%20Data%20Presentation/README.md) | What do cleaned sales show about monthly revenue, customers and products? | DuckDB SQL, Python, PowerPoint | Yes (see project README) |
 | [NFL Win-Loss](Win-Loss%20Percentage%20in%20the%20NFL%20Understanding%20Variables%20Within%20the%20NFL/README.md) | Which team statistics are associated with win percentage? | R | Yes (R scripts) |
 | [Renaissance Zones](Renaissance%20Zones%2C%20Economic%20Variables%2C%20and%20Property%20Crime%20in%20the%20Counties%20of%20Michigan/README.md) | Do Michigan tax-incentive zones relate to employment/income, and those to property crime? | Stata, Excel | Paper and data only; analysis code not included |
 
@@ -23,3 +23,4 @@ The MIT license in this repo covers the **code**. Datasets are third-party or co
 
 `Online Retail.xlsx` is ~24 MB and is committed directly; it should move to Releases or Git LFS.
 
+ main
