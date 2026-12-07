@@ -2,21 +2,17 @@
 
 **Question:** Can decision trees, random forests and KNN identify likely authorized push payment (APP) fraud in a transaction dataset?
 
-**Answer, with caveats:** The original presentation reported a random forest test ROC AUC of 0.8054. Its reported test accuracy was 0.8090; the dataset contains 10,000 potential-fraud and 30,000 non-fraud records, so always predicting non-fraud would achieve 75% accuracy on a test set with the same class proportions.
+**Answer:** The random forest ranked transactions best by test ROC AUC (0.790). The stratified 60/20/20 split held out 8,000 transactions for testing; 2,000 (25%) were labeled potential fraud, so always predicting non-fraud would give 75% accuracy.
 
-| Model | Historical test ROC AUC | Historical test accuracy |
-|---|---:|---:|
-| Random forest | 0.8054 | 0.8090 |
-| Decision tree | 0.6081 | 0.7622 |
+| Model | Test ROC AUC | Accuracy | Precision | Recall |
+|---|---:|---:|---:|---:|
+| Random forest (600 trees) | 0.790 | 0.801 | 0.654 | 0.436 |
+| KNN (k = 49) | 0.776 | 0.795 | 0.653 | 0.386 |
+| Decision tree | 0.721 | 0.767 | 0.534 | 0.536 |
 
-These historical figures are from the included presentation's test-set comparison (slide 10), not a rerun of the current script. The script now uses a stratified 60/20/20 split and calculates test-set AUC, accuracy, precision and recall (sensitivity) for potential fraud in `outputs/model_summary_test_set.csv`. Its results, including KNN, must be obtained from a run rather than mixed with the historical figures above.
+At the thresholds used here, the forest caught 44% of potential fraud and 65% of its alerts were correct; the decision tree caught more (54%) but raised 934 false alarms to the forest's 461.
 
-The paper does report validation-set confusion counts for two models. These give the following potential-fraud precision (true positives / predicted positives) and recall (true positives / actual positives); they are **not test-set results**:
-
-| Model | Validation precision | Validation recall | Source |
-|---|---:|---:|---|
-| Decision tree | 0.667 | 0.392 | Paper, figure 11: 392 true positives, 196 false positives, 608 false negatives |
-| Random forest (600 trees) | 0.662 | 0.430 | Paper, figure 12: 430 true positives, 220 false positives, 570 false negatives |
+For historical context, the paper's random forest had 0.662 precision and 0.430 recall on its **validation** set (figure 12).
 
 Limitations:
 - Random train/validation/test split, with features measured at the same time as the label. This does not support the claim of catching scams "before they happen"; that would need a time-based split (the data has a `month` column) and a leakage audit. Neither was done.
@@ -40,9 +36,10 @@ Meanings are inferred from names; no codebook is available.
 
 ```r
 # from this folder
-install.packages(c("readxl","dplyr","caret","ggplot2","rpart","rpart.plot",
-  "pROC","ISLR","randomForest","class","e1071","tidyr","scales"))
+install.packages(c("readxl","dplyr","caret","ggplot2","rpart","pROC",
+  "randomForest","class","e1071","tidyr","scales"))
+# install.packages("rpart.plot")  # Optional: draw the pruned tree diagram
 source("r_script_for_final_paper.R")
 ```
 
-Outputs: `outputs/model_summary_test_set.csv`, `outputs/rf_variable_importance.csv`. The paper (`bus_598_final_draft_micah_holmquist_pdf.pdf`) and slides are included.
+The [test results CSV](APP%20fraud%20test%20results.csv) is a snapshot of `outputs/model_summary_test_set.csv` from R 4.3.3, randomForest 4.7-1.1 and caret 6.0-94. Its `Sensitivity` column is recall for potential fraud. Other versions may give slightly different results. The script also writes `outputs/rf_variable_importance.csv`.
