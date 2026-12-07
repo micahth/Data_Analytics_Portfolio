@@ -296,11 +296,11 @@ levels(data$fraud_bool)
 table(data$fraud_bool, useNA = "ifany")
 
 
-# Train/Val/Test split
+# Stratified 60/20/20 train/validation/test split
 
 set.seed(123)
 
-train_index <- createDataPartition(data$fraud_bool, p = 0.8, list = FALSE)
+train_index <- createDataPartition(data$fraud_bool, p = 0.6, list = FALSE)
 train_data <- data[train_index, ]
 remaining_data <- data[-train_index, ]
 
@@ -378,9 +378,8 @@ plot(fit_rpart)
 cp_plot <- 0.01
 tree_pruned <- prune(fit_rpart$finalModel, cp = cp_plot)
 
-# NOTE: predict(tree_pruned, type="prob") may behave differently by object;
-# keeping your code as-is, but if this errors, tell me and I'll adjust.
-node_prob  <- predict(tree_pruned, type = "prob")[, "potential_fraud"]
+node_prob <- tree_pruned$frame$yval2[,
+  1 + length(tree_pruned$ylevels) + match("potential_fraud", tree_pruned$ylevels)]
 pred_class <- levels(train_data$fraud_bool)[tree_pruned$frame$yval]
 pct_label  <- paste0(round(100 * node_prob, 0), "%")
 node_labels <- paste0(pred_class, "\n", pct_label)
