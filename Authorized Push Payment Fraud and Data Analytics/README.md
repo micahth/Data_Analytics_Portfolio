@@ -2,15 +2,14 @@
 
 **Question:** Can decision trees, random forests and KNN identify likely authorized push payment (APP) fraud in a transaction dataset?
 
-**Answer, with caveats:** In the original test-set comparison, the random forest had the highest reported accuracy and AUC. The dataset contains 10,000 potential-fraud and 30,000 non-fraud records, so always predicting non-fraud would achieve 75% accuracy on a test set with the same class proportions.
+**Answer, with caveats:** The original presentation reported a random forest test ROC AUC of 0.8054. Its reported test accuracy was 0.8090; the dataset contains 10,000 potential-fraud and 30,000 non-fraud records, so always predicting non-fraud would achieve 75% accuracy on a test set with the same class proportions.
 
-| Model | Test accuracy | Test ROC AUC | Test precision | Test recall |
-|---|---:|---:|---:|---:|
-| Decision tree | 0.7622 | 0.6081 | Not reported | Not reported |
-| Random forest | 0.8090 | 0.8054 | Not reported | Not reported |
-| KNN | 0.7975 | 0.7986 | Not reported | Not reported |
+| Model | Historical test ROC AUC | Historical test accuracy |
+|---|---:|---:|
+| Random forest | 0.8054 | 0.8090 |
+| Decision tree | 0.6081 | 0.7622 |
 
-Accuracy and AUC are from the included presentation's test-set comparison (slide 10). The paper's prose instead gives KNN AUC as 0.7896, so that value needs reconciliation. Test-set precision and recall are not reported in the paper or presentation; accuracy and AUC alone cannot establish them. The current script calculates these metrics for potential fraud and writes them to `outputs/model_summary_test_set.csv`, but its results should not be mixed with the historical figures above: it uses an 80/10/10 split rather than the presentation's stated 60/20/20 split.
+These historical figures are from the included presentation's test-set comparison (slide 10), not a rerun of the current script. The script now uses a stratified 60/20/20 split and calculates test-set AUC, accuracy, precision and recall (sensitivity) for potential fraud in `outputs/model_summary_test_set.csv`. Its results, including KNN, must be obtained from a run rather than mixed with the historical figures above.
 
 The paper does report validation-set confusion counts for two models. These give the following potential-fraud precision (true positives / predicted positives) and recall (true positives / actual positives); they are **not test-set results**:
 
