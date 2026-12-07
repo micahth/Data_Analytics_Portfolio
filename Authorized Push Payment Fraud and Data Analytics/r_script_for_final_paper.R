@@ -2,9 +2,7 @@
 rm(list = ls())
 
 
-# Packages: install beforehand (see ../README.md), e.g.
-# install.packages(c("readxl","dplyr","caret","ggplot2","rpart","rpart.plot",
-#   "pROC","ISLR","randomForest","class","e1071","tidyr","scales"))
+# Packages: install beforehand (see README.md). rpart.plot is optional.
 # Run from this folder (setwd to it).
 
 
@@ -15,9 +13,7 @@ library(dplyr)
 library(caret)
 library(ggplot2)
 library(rpart)
-library(rpart.plot)
 library(pROC)
-library(ISLR)
 library(randomForest)
 library(class)
 library(e1071)
@@ -389,27 +385,30 @@ node_fun_pct <- function(x, labs, digits, varlen) {
   unname(label_map[rownames(x$frame)])
 }
 
-rpart.plot(
-  tree_pruned,
-  type = 2,
-  extra = 0,
-  under = TRUE,
-  fallen.leaves = TRUE,
-  box.palette = "Blues",
-  branch.lty = 1,
-  main = paste0("Decision Tree (pruned, cp = ", cp_plot, "): Fraud Probability"),
-  nn = TRUE,
-  yesno = 2,
-  faclen = 0,
-  varlen = 0,
-  tweak = 1.1,
-  node.fun = node_fun_pct
-)
-
-mtext(
-  "Note: % in each node is estimated P(Potential Fraud) for observations reaching that node.",
-  side = 1, line = 4, cex = 0.85
-)
+if (requireNamespace("rpart.plot", quietly = TRUE)) {
+  rpart.plot::rpart.plot(
+    tree_pruned,
+    type = 2,
+    extra = 0,
+    under = TRUE,
+    fallen.leaves = TRUE,
+    box.palette = "Blues",
+    branch.lty = 1,
+    main = paste0("Decision Tree (pruned, cp = ", cp_plot, "): Fraud Probability"),
+    nn = TRUE,
+    yesno = 2,
+    faclen = 0,
+    varlen = 0,
+    tweak = 1.1,
+    node.fun = node_fun_pct
+  )
+  mtext(
+    "Note: % in each node is estimated P(Potential Fraud) for observations reaching that node.",
+    side = 1, line = 4, cex = 0.85
+  )
+} else {
+  message("Skipping the decision tree diagram: rpart.plot is not installed.")
+}
 
 # ---- Evaluate on validation set (Tree) ----
 val_prob_tree <- predict(fit_rpart, newdata = val_data, type = "prob")[, "potential_fraud"]
