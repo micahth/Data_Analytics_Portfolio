@@ -221,7 +221,7 @@ def make_slides(con):
     cover.add("cover dataset", 0.9, 5.85, 10.8, 0.65,
               "541,909 source rows  •  Full-month comparisons  •  Cancellations and exact reversals excluded",
               11, "D4DFE8")
-    cover.add("cover author", 0.9, 6.85, 10.8, 0.25, "MICHAH TH  |  DATA ANALYTICS PORTFOLIO",
+    cover.add("cover author", 0.9, 6.85, 10.8, 0.25, "MICAH HOLMQUIST  |  DATA ANALYTICS PORTFOLIO",
               9, "AFC1CF", True)
     slides.append(cover)
 

@@ -1,21 +1,35 @@
 # Win-Loss Percentage in the NFL
 
-**Question:** Which team statistics are associated with NFL win percentage (2003-2023)?
+**Context:** Group project for CIS 422 Data Mining, Northern Michigan University (2024), with Morgan Thomas and Brayden Tyler. The scripts here were later revised to use a year-based holdout.
 
-**Answer, with caveats:** See the paper PDF. Two cautions apply when reading any model here:
-- `points_scored_per_game` and `points_opp_per_game` are season aggregates of the same games that determine win percentage, so they are near-tautological predictors. The `*_no_points` models drop them and are the ones to rely on; the full model is a comparison only.
-- About 22 correlated predictors plus stepwise selection means individual coefficients are unstable.
+**Question:** Which team statistics are associated with NFL win percentage (2003–2023)?
+
+**Answer:** Without using points, offensive efficiency and turnovers explain about two-thirds of the variation in win percentage. On 2019–2023 seasons the model was not trained on, it predicts win percentage within about 0.095 on average, roughly 1.6 games in a 17-game season. Predicting every team at the training-period average would miss by 0.151, so the model cuts the error by about a third.
+
+## Results
+
+Models are trained on 2003–2018 (512 team-seasons) and tested on 2019–2023 (160 team-seasons).
+
+| Model | Training R² | Test mean absolute error |
+|---|---:|---:|
+| No-skill baseline (training mean) | — | 0.151 |
+| **Without points: backward stepwise** | 0.69 | **0.095** |
+| Without points: forward stepwise | 0.68 | 0.097 |
+| With points scored and allowed (comparison only) | 0.85 | 0.068 |
+
+The models without points are the ones to rely on. Points scored and allowed come from the same games that decide win percentage, so they nearly restate the outcome.
+
+In the backward stepwise model without points, scoring-drive percentage, passing and rushing touchdowns per game and rushing attempts per game have positive coefficients; turnover percentage has a negative one. With about 22 correlated predictors and stepwise selection, individual coefficients are unstable and should not be read as causal.
 
 ## Data
 
-`modified_nfl_team_stats_2003_2023.xlsx`: 672 team-seasons, 28 columns (`year`, `team`, `win_loss_perc`, per-game offensive/penalty stats, `score_pct`, `turnover_pct`). The variable names resemble Pro-Football-Reference team stats, but the source, URL, license and retrieval date were not recorded. Three column names in the workbook are misspelled (`points_opp_pe_rgame`, `turnsover_per_game`, `peanalties_per_game`); the scripts rename them on load.
+[`modified_nfl_team_stats_2003_2023.xlsx`](modified_nfl_team_stats_2003_2023.xlsx): 672 team-seasons and 28 columns (year, team, win percentage, per-game offensive and penalty statistics, scoring and turnover percentages). Source: Cantalupa, N. (2024), [NFL Team Data 2003–2023](https://www.kaggle.com/datasets/nickcantalupa/nfl-team-data-2003-2023), Kaggle, retrieved April 1, 2024. Three column names in the workbook are misspelled (`points_opp_pe_rgame`, `turnsover_per_game`, `peanalties_per_game`); the scripts rename them on load.
 
-## Scripts
+## Files
 
-- `nfl_team_preanalysis_script.R`: single- and few-variable regressions and scatterplots.
-- `nfl_winning_percentage_analysis_script_MLR.R`: multiple regression and forward/backward stepwise selection, evaluated on a **year-based holdout** (train 2003-2018, test 2019-2023) using MAD, MSE and RMSE. An earlier version used a random split that mixed seasons of the same team across train and test, and printed the no-points equation with the full model's intercept; both are fixed.
-
-Any results previously reported from the random split will differ from a re-run.
+- [Paper](Win-Loss%20Percentage%20in%20the%20NFL.pdf). Its results come from the original random 80/20 split, which mixed seasons of the same team across training and test data; the figures above use the year-based holdout and supersede them.
+- [`nfl_winning_percentage_analysis_script_MLR.R`](nfl_winning_percentage_analysis_script_MLR.R): multiple regression, stepwise selection and holdout evaluation.
+- [`nfl_team_preanalysis_script.R`](nfl_team_preanalysis_script.R): single- and few-variable regressions and scatterplots.
 
 ## Run
 
@@ -24,3 +38,7 @@ Any results previously reported from the random split will differ from a re-run.
 install.packages(c("readxl", "caret"))
 source("nfl_winning_percentage_analysis_script_MLR.R")
 ```
+
+## Next steps
+
+Compare against the Pythagorean expectation, a standard sports-analytics baseline, and replace stepwise selection with lasso or ridge regression cross-validated by season.

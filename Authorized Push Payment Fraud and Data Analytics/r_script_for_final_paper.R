@@ -46,7 +46,9 @@ for (split_name in c("train_data", "val_data", "test_data")) {
   assign(split_name, split_data)
 }
 
-feature_names <- setdiff(names(data), "fraud_bool")
+# `month` defines the chronological split, so it is not used as a predictor:
+# the test month (7) never appears in training.
+feature_names <- setdiff(names(data), c("fraud_bool", "month"))
 factor_features <- c(
   "payment_type", "employment_status", "housing_status",
   "foreign_request", "source"
