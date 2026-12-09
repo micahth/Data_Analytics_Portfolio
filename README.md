@@ -15,7 +15,7 @@ Four coursework and capstone projects using **R, DuckDB SQL, Python, Excel, Powe
 2. Set the working directory to the project folder (the scripts use relative paths).
 3. `source()` the script. Outputs go to an `outputs/` folder, which is git-ignored.
 
-No `renv` lockfile or CI exists yet, so package versions are unpinned.
+
 
 ## Data and licensing
 
