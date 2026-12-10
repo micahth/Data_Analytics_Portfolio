@@ -1,11 +1,11 @@
-Authorized Push Payment Fraud and Data Analytics
+Bank Account Application Fraud: Cost-Sensitive Modeling
 
-Abstract: This project examines fraud-modeling techniques relevant to authorized push payment (APP) fraud using the synthetic Bank Account Fraud dataset, which describes account opening applications rather than APP payments. The 40,000-row sample was rebalanced to 25% fraud. Training uses months 0-5, validation month 6 and testing month 7. On the rebalanced test set, the random forest achieved 72.3% accuracy and 0.801 ROC AUC; its prevalence-adjusted precision-recall AUC was 0.075. A threshold selected on validation using an illustrative 10:1 missed-fraud-to-false-alarm cost produced 9.4% recall and 91.0% sample precision, estimated at 20.6% precision at 1.1029% fraud prevalence. These estimates depend on sampling and transport assumptions and do not establish real-world APP detection performance.
+Abstract: Banks need to stop fraud without slowing honest customers. Motivated by authorized push payment (APP) fraud, this project tests whether a decision tree, a random forest and K-nearest neighbors can rank bank account applications by fraud risk, using the synthetic Bank Account Fraud (BAF) dataset. A 40,000-row sample, rebalanced to 25% fraud, was split by time: months 0-5 for training, month 6 for validation and month 7 for testing. Each model's alert threshold was chosen on validation to minimize expected cost at the real-world fraud rate (1.1029%), assuming a missed fraud costs 10 times a false alarm. The random forest ranked best (test ROC AUC 0.804, precision-recall AUC 0.078 at the real-world rate). At its chosen threshold it would flag about 21 of every 1,000 applications and catch about 23% of fraud, with roughly 1 in 8 flags being fraud. Because the data are synthetic account applications rather than APP payments, these results illustrate the method rather than real-world APP-fraud detection performance.
 
 Data source: Jesus et al. (2022), Bank Account Fraud Dataset Suite (NeurIPS 2022), Kaggle, https://www.kaggle.com/datasets/sgpjesus/bank-account-fraud-dataset-neurips-2022. The workbook's exact variant and sampling procedure are not recorded.
 
-Citation: Holmquist, M. (2026). Authorized Push Payment Fraud and Data Analytics. GitHub. https://github.com/micahth/Data_Analytics_Portfolio/tree/main/Authorized%20Push%20Payment%20Fraud%20and%20Data%20Analytics
+Citation: Holmquist, M. (2026). Bank Account Application Fraud: Cost-Sensitive Modeling. GitHub. https://github.com/micahth/Data_Analytics_Portfolio/tree/main/Authorized%20Push%20Payment%20Fraud%20and%20Data%20Analytics
 
-Techniques Used: Data Analysis, Decision Trees, Random Forests, K-Nearest Neighbors
+Techniques Used: Decision Trees, Random Forests, K-Nearest Neighbors, Cost-Sensitive Thresholds, Time-Based Validation
 
-Tools Used: Microsoft Excel, Microsoft PowerPoint, R.
+Tools Used: R, Microsoft Excel, Microsoft PowerPoint.

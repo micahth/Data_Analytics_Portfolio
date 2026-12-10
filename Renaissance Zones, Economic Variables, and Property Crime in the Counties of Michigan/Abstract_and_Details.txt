@@ -1,9 +1,9 @@
 Renaissance Zones, Economic Variables, and Property Crime in the Counties of Michigan
 
-Abstract: This paper attempts to determine if a relationship be drawn between tax incentive programs and the changes in employment and income in Michigan counties and also between employment and income and property crime in Michigan counties. Drawing on a variety of research and data sources, the paper finds neither a link between these tax incentive programs and employment and income nor between employment and income and property crime rates.
+Abstract: This paper asks whether Michigan Renaissance Zone tax incentives are linked to changes in county employment and income, and whether employment and income are linked to property crime. Using county fixed-effects regressions for 83 Michigan counties from 1985 to 2010, with year effects and county-clustered standard errors, it finds no robust link in either case: zone designation shows no significant association with income and only a borderline association with employment, and neither employment nor income is significantly associated with property crime. The models were reproduced in Python in 2026.
 
 Citation: Holmquist, M. (2017). Renaissance Zones, Economic Variables, and Property Crime in the Counties of Michigan. GitHub. https://github.com/micahth/Data_Analytics_Portfolio/tree/main/Renaissance%20Zones%2C%20Economic%20Variables%2C%20and%20Property%20Crime%20in%20the%20Counties%20of%20Michigan
 
-Techniques Used: Data Analysis, Linear Regression
+Techniques Used: Panel Data, Fixed-Effects Regression, Clustered Standard Errors
 
-Tools Used: Microsoft Excel, Microsoft PowerPoint, Microsoft Word, Stata
+Tools Used: Stata, Python (linearmodels), Microsoft Excel, Microsoft PowerPoint

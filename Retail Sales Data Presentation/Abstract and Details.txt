@@ -1,9 +1,11 @@
-Retail Sales Data Presentation
+Online Retail SQL Analysis
 
-Abstract: This presentation looks at online sales data and draws conclusions on what the data can and cannot reveal.
+Abstract: This project cleans 541,909 transaction lines from a UK online retailer (December 2010 to December 2011) in DuckDB SQL and asks what the cleaned orders show about monthly sales, repeat customers and products. Removing cancellation invoices and 70 uniquely matched full reversals raises the mean order value from £376 to £522, because the raw figures treat cancellations as orders. Cleaned gross sales peak in November 2011 at £1.50 million. 1,311 high-value repeat customers generate £6.77 million of the £8.62 million in sales to identifiable customers. The analysis ends with three testable actions: protect high-value repeat relationships, test a win-back offer for at-risk repeat customers with a holdout group, and investigate products that customers reorder most.
 
-Citation: Holmquist, M. (2025). Retail Sales Data Presentation. GitHub. https://github.com/micahth/Data_Analytics_Portfolio/tree/main/Retail%20Sales%20Data%20Presentation
+Data source: Chen, D. (2015). Online Retail. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33 (CC BY 4.0).
 
-Techniques Used: Data Analysis, Clustering
+Citation: Holmquist, M. (2025). Online Retail SQL Analysis. GitHub. https://github.com/micahth/Data_Analytics_Portfolio/tree/main/Retail%20Sales%20Data%20Presentation
 
-Tools Used: Microsoft Excel, Microsoft PowerPoint, R
+Techniques Used: Data Cleaning, SQL Window Functions, Cohort Analysis, RFM Customer Segmentation
+
+Tools Used: DuckDB SQL, Python, Microsoft PowerPoint
