@@ -110,6 +110,27 @@ SELECT cohort_month, COUNT(DISTINCT customer_id) AS customers,
 FROM customer_cohort_orders
 GROUP BY cohort_month;
 
+-- Share of each cohort with an order N calendar months after its first month.
+-- Only full months are counted, so the partial final month never shows a drop.
+CREATE VIEW cohort_retention_matrix AS
+WITH activity AS (
+    SELECT DISTINCT o.customer_id, o.cohort_month,
+           (CAST(SUBSTR(o.invoice_month, 1, 4) AS INTEGER) * 12
+              + CAST(SUBSTR(o.invoice_month, 6, 2) AS INTEGER))
+         - (CAST(SUBSTR(o.cohort_month, 1, 4) AS INTEGER) * 12
+              + CAST(SUBSTR(o.cohort_month, 6, 2) AS INTEGER)) AS months_since_first
+    FROM customer_cohort_orders o, dataset_bounds b
+    WHERE o.invoice_month <= b.last_full_month
+), sizes AS (
+    SELECT cohort_month, COUNT(*) AS customers
+    FROM activity WHERE months_since_first = 0 GROUP BY cohort_month
+)
+SELECT a.cohort_month, a.months_since_first, s.customers,
+       COUNT(*) AS active_customers,
+       ROUND(100.0 * COUNT(*) / s.customers, 1) AS retention_pct
+FROM activity a JOIN sizes s ON a.cohort_month = s.cohort_month
+GROUP BY a.cohort_month, a.months_since_first, s.customers;
+
 CREATE VIEW customer_rfm AS
 SELECT customer_id, COUNT(*) AS frequency, ROUND(SUM(revenue), 2) AS monetary_gbp,
        CAST(FLOOR((MAX(b.last_minute) - MAX(invoice_minute)) / 1440.0) AS INTEGER)
