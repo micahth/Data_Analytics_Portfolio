@@ -1,0 +1,21 @@
+Model,Operating_point,Groups,FPR_older,FPR_younger,FPR_ratio_min_over_max,ci_low,ci_high
+LightGBM,cost threshold (10:1),over 50 (60+) vs 50 and under,0.056818,0.018137,0.319219,0.148109,0.844096
+LightGBM,cost threshold (10:1),50+ vs under 50,0.040107,0.016273,0.405734,0.23881,0.748941
+LightGBM,5% FPR threshold (test month),over 50 (60+) vs 50 and under,0.159091,0.04639,0.291594,0.188532,0.548847
+LightGBM,5% FPR threshold (test month),50+ vs under 50,0.120321,0.03952,0.328452,0.245143,0.468543
+Random forest,cost threshold (10:1),over 50 (60+) vs 50 and under,0.045455,0.018137,0.399023,0.155179,0.926702
+Random forest,cost threshold (10:1),50+ vs under 50,0.053476,0.013948,0.260829,0.15301,0.478739
+Random forest,5% FPR threshold (test month),over 50 (60+) vs 50 and under,0.113636,0.047785,0.420509,0.25382,0.844041
+Random forest,5% FPR threshold (test month),50+ vs under 50,0.128342,0.038357,0.298867,0.220048,0.433885
+Decision tree,cost threshold (10:1),over 50 (60+) vs 50 and under,0.011364,0.015347,0.740444,0.0,0.949428
+Decision tree,cost threshold (10:1),50+ vs under 50,0.024064,0.013948,0.57962,0.305313,0.955692
+Decision tree,5% FPR threshold (test month),over 50 (60+) vs 50 and under,0.215909,0.042553,0.197088,0.130904,0.332278
+Decision tree,5% FPR threshold (test month),50+ vs under 50,0.136364,0.03487,0.255715,0.184623,0.362244
+KNN,cost threshold (10:1),over 50 (60+) vs 50 and under,0.034091,0.008022,0.235321,0.0,0.873744
+KNN,cost threshold (10:1),50+ vs under 50,0.02139,0.006974,0.326036,0.147546,0.850883
+KNN,5% FPR threshold (test month),over 50 (60+) vs 50 and under,0.090909,0.042902,0.471922,0.272239,0.907138
+KNN,5% FPR threshold (test month),50+ vs under 50,0.080214,0.039132,0.487847,0.342104,0.7626
+LightGBM (no age),cost threshold (10:1),over 50 (60+) vs 50 and under,0.011364,0.016393,0.693182,0.0,0.936585
+LightGBM (no age),cost threshold (10:1),50+ vs under 50,0.02139,0.015498,0.724525,0.364428,0.983461
+LightGBM (no age),5% FPR threshold (test month),over 50 (60+) vs 50 and under,0.022727,0.050576,0.449373,0.0,0.961288
+LightGBM (no age),5% FPR threshold (test month),50+ vs under 50,0.061497,0.048043,0.781227,0.529927,0.988989

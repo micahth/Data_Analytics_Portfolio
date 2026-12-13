@@ -1,0 +1,16 @@
+feature,mean_abs_shap
+housing_status,0.593666
+income,0.314871
+intended_balcon_amount,0.223403
+velocity_4w,0.207524
+customer_age,0.201853
+employment_status,0.176948
+credit_risk_score,0.173908
+payment_type,0.139504
+proposed_credit_limit,0.120398
+days_since_request,0.113122
+session_length_in_minutes,0.087069
+velocity_24h,0.071124
+foreign_request,0.030469
+velocity_6h,0.025497
+source,0.0

@@ -1,0 +1,12 @@
+{
+  "lightgbm_minus_rf_recall_at_5pct_fpr": 0.038902,
+  "ci_low": 0.002717,
+  "ci_high": 0.061569,
+  "bootstrap_resamples": 1000,
+  "lightgbm_params": {
+    "num_leaves": 7,
+    "min_child_samples": 100,
+    "trees": 390,
+    "learning_rate": 0.03
+  }
+}
