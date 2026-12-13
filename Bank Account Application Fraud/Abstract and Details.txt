@@ -1,0 +1,11 @@
+Bank Account Application Fraud: Cost-Sensitive Modeling and Fairness Audit
+
+Abstract: Banks need to stop fraud without slowing honest customers. This project tests whether a decision tree, a random forest, K-nearest neighbors and LightGBM can rank bank account applications by fraud risk, using the synthetic Bank Account Fraud (BAF) dataset, and whether they treat applicants of different ages evenly. A 40,000-row sample, rebalanced to 25% fraud, was split by time: months 0-5 for training, month 6 for validation and month 7 for testing. LightGBM ranked best (test ROC AUC 0.823) and caught 39% of fraud at a 5% false-positive rate, the dataset's benchmark operating point, against 35% for the random forest. At that point it flagged honest applicants aged 50 and over three times as often as younger ones (false-positive rates of 12.0% and 4.0%), close to the disparity reported for the full dataset. Removing age as an input narrowed the gap to 6.1% and 4.8% at a cost of about 2 points of recall. SHAP values, calibration curves and a sweep of cost ratios from 5:1 to 500:1 show what drives the scores and how alert thresholds and review volumes move when a missed fraud is costlier. The data are a scaled-down synthetic sample, so the results illustrate the method rather than deployment performance.
+
+Data source: Jesus et al. (2022), Bank Account Fraud Dataset Suite (NeurIPS 2022), Kaggle, https://www.kaggle.com/datasets/sgpjesus/bank-account-fraud-dataset-neurips-2022. The workbook's exact variant and sampling procedure are not recorded.
+
+Citation: Holmquist, M. (2026). Bank Account Application Fraud: Cost-Sensitive Modeling and Fairness Audit. GitHub. https://github.com/micahth/Data_Analytics_Portfolio/tree/main/Bank%20Account%20Application%20Fraud
+
+Techniques Used: Gradient Boosting (LightGBM), SHAP Explanations, Random Forests, Decision Trees, K-Nearest Neighbors, Recall at Fixed False-Positive Rate, Fairness Audit (Predictive Equality), Calibration, Cost-Sensitive Thresholds, Time-Based Validation, Bootstrap Confidence Intervals
+
+Tools Used: R, Python (LightGBM, SHAP, scikit-learn, pandas, matplotlib), Microsoft Excel, Microsoft PowerPoint.

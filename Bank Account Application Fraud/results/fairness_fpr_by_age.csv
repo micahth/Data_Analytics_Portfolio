@@ -1,0 +1,61 @@
+Model,Operating_point,Age_band,Non_fraud,Fraud,FPR,Recall
+LightGBM,cost threshold (10:1),10,94,12,0.0,0.0
+LightGBM,cost threshold (10:1),20,661,138,0.007564,0.072464
+LightGBM,cost threshold (10:1),30,968,361,0.010331,0.166205
+LightGBM,cost threshold (10:1),40,858,394,0.031469,0.218274
+LightGBM,cost threshold (10:1),50,286,233,0.034965,0.356223
+LightGBM,cost threshold (10:1),60+,88,146,0.056818,0.424658
+LightGBM,5% FPR threshold (test month),10,94,12,0.021277,0.083333
+LightGBM,5% FPR threshold (test month),20,661,138,0.019667,0.166667
+LightGBM,5% FPR threshold (test month),30,968,361,0.033058,0.293629
+LightGBM,5% FPR threshold (test month),40,858,394,0.064103,0.375635
+LightGBM,5% FPR threshold (test month),50,286,233,0.108392,0.575107
+LightGBM,5% FPR threshold (test month),60+,88,146,0.159091,0.623288
+Random forest,cost threshold (10:1),10,94,12,0.010638,0.083333
+Random forest,cost threshold (10:1),20,661,138,0.007564,0.065217
+Random forest,cost threshold (10:1),30,968,361,0.009298,0.163435
+Random forest,cost threshold (10:1),40,858,394,0.024476,0.21066
+Random forest,cost threshold (10:1),50,286,233,0.055944,0.386266
+Random forest,cost threshold (10:1),60+,88,146,0.045455,0.356164
+Random forest,5% FPR threshold (test month),10,94,12,0.031915,0.083333
+Random forest,5% FPR threshold (test month),20,661,138,0.015129,0.144928
+Random forest,5% FPR threshold (test month),30,968,361,0.032025,0.249307
+Random forest,5% FPR threshold (test month),40,858,394,0.064103,0.322335
+Random forest,5% FPR threshold (test month),50,286,233,0.132867,0.545064
+Random forest,5% FPR threshold (test month),60+,88,146,0.113636,0.59589
+Decision tree,cost threshold (10:1),10,94,12,0.0,0.0
+Decision tree,cost threshold (10:1),20,661,138,0.009077,0.072464
+Decision tree,cost threshold (10:1),30,968,361,0.010331,0.160665
+Decision tree,cost threshold (10:1),40,858,394,0.02331,0.208122
+Decision tree,cost threshold (10:1),50,286,233,0.027972,0.244635
+Decision tree,cost threshold (10:1),60+,88,146,0.011364,0.171233
+Decision tree,5% FPR threshold (test month),10,94,12,0.021277,0.083333
+Decision tree,5% FPR threshold (test month),20,661,138,0.02118,0.202899
+Decision tree,5% FPR threshold (test month),30,968,361,0.032025,0.224377
+Decision tree,5% FPR threshold (test month),40,858,394,0.050117,0.319797
+Decision tree,5% FPR threshold (test month),50,286,233,0.111888,0.519313
+Decision tree,5% FPR threshold (test month),60+,88,146,0.215909,0.726027
+KNN,cost threshold (10:1),10,94,12,0.0,0.0
+KNN,cost threshold (10:1),20,661,138,0.001513,0.014493
+KNN,cost threshold (10:1),30,968,361,0.004132,0.077562
+KNN,cost threshold (10:1),40,858,394,0.015152,0.114213
+KNN,cost threshold (10:1),50,286,233,0.017483,0.180258
+KNN,cost threshold (10:1),60+,88,146,0.034091,0.171233
+KNN,5% FPR threshold (test month),10,94,12,0.0,0.0
+KNN,5% FPR threshold (test month),20,661,138,0.013616,0.050725
+KNN,5% FPR threshold (test month),30,968,361,0.036157,0.235457
+KNN,5% FPR threshold (test month),40,858,394,0.066434,0.314721
+KNN,5% FPR threshold (test month),50,286,233,0.076923,0.424893
+KNN,5% FPR threshold (test month),60+,88,146,0.090909,0.417808
+LightGBM (no age),cost threshold (10:1),10,94,12,0.0,0.0
+LightGBM (no age),cost threshold (10:1),20,661,138,0.01059,0.094203
+LightGBM (no age),cost threshold (10:1),30,968,361,0.009298,0.166205
+LightGBM (no age),cost threshold (10:1),40,858,394,0.027972,0.215736
+LightGBM (no age),cost threshold (10:1),50,286,233,0.024476,0.27897
+LightGBM (no age),cost threshold (10:1),60+,88,146,0.011364,0.232877
+LightGBM (no age),5% FPR threshold (test month),10,94,12,0.031915,0.083333
+LightGBM (no age),5% FPR threshold (test month),20,661,138,0.028744,0.217391
+LightGBM (no age),5% FPR threshold (test month),30,968,361,0.039256,0.313019
+LightGBM (no age),5% FPR threshold (test month),40,858,394,0.074592,0.413706
+LightGBM (no age),5% FPR threshold (test month),50,286,233,0.073427,0.480687
+LightGBM (no age),5% FPR threshold (test month),60+,88,146,0.022727,0.410959

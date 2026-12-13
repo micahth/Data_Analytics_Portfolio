@@ -318,6 +318,36 @@ knn_test_prediction <- class::knn(
 )
 knn_test_probability <- probability_from_knn(knn_test_prediction)
 
+# Raw scores (on the rebalanced-sample scale) for validation and test.
+# boosting_and_audit.py reads these to compare all four models on the
+# same rows: recall at 5% FPR, false-positive rates by age, calibration
+# and thresholds under other cost ratios.
+score_rows <- function(split_name, split_data, tree, rf, knn) {
+  data.frame(
+    row_id = as.integer(rownames(split_data)),
+    split = split_name,
+    month = split_data$month,
+    customer_age = split_data$customer_age,
+    fraud = as.integer(split_data$fraud_bool == "potential_fraud"),
+    decision_tree = round(tree, 6),
+    random_forest = round(rf, 6),
+    knn = round(knn, 6)
+  )
+}
+model_scores <- rbind(
+  score_rows(
+    "validation", val_data,
+    predict(best_tree, newdata = val_data, type = "prob")[, "potential_fraud"],
+    predict(best_rf, newdata = val_data, type = "prob")[, "potential_fraud"],
+    probability_from_knn(knn_predictions[[best_k_index]])
+  ),
+  score_rows(
+    "test", test_data,
+    tree_test_probability, rf_test_probability, knn_test_probability
+  )
+)
+write.csv(model_scores, "outputs/r_model_scores.csv", row.names = FALSE)
+
 summary_test <- rbind(
   evaluate_model(
     "Decision tree",
