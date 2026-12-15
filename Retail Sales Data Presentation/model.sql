@@ -113,7 +113,7 @@ GROUP BY cohort_month;
 -- Share of each cohort with an order N calendar months after its first month.
 -- Only full months are counted, so the partial final month never shows a drop.
 CREATE VIEW cohort_retention_matrix AS
-WITH activity AS (
+WITH RECURSIVE activity AS (
     SELECT DISTINCT o.customer_id, o.cohort_month,
            (CAST(SUBSTR(o.invoice_month, 1, 4) AS INTEGER) * 12
               + CAST(SUBSTR(o.invoice_month, 6, 2) AS INTEGER))
@@ -124,12 +124,24 @@ WITH activity AS (
 ), sizes AS (
     SELECT cohort_month, COUNT(*) AS customers
     FROM activity WHERE months_since_first = 0 GROUP BY cohort_month
+), observable AS (
+    SELECT s.cohort_month, s.customers, 0 AS months_since_first,
+           (CAST(SUBSTR(b.last_full_month, 1, 4) AS INTEGER) * 12
+              + CAST(SUBSTR(b.last_full_month, 6, 2) AS INTEGER))
+         - (CAST(SUBSTR(s.cohort_month, 1, 4) AS INTEGER) * 12
+              + CAST(SUBSTR(s.cohort_month, 6, 2) AS INTEGER)) AS last_offset
+    FROM sizes s CROSS JOIN dataset_bounds b
+    UNION ALL
+    SELECT cohort_month, customers, months_since_first + 1, last_offset
+    FROM observable WHERE months_since_first < last_offset
 )
-SELECT a.cohort_month, a.months_since_first, s.customers,
-       COUNT(*) AS active_customers,
-       ROUND(100.0 * COUNT(*) / s.customers, 1) AS retention_pct
-FROM activity a JOIN sizes s ON a.cohort_month = s.cohort_month
-GROUP BY a.cohort_month, a.months_since_first, s.customers;
+SELECT m.cohort_month, m.months_since_first, m.customers,
+       COUNT(a.customer_id) AS active_customers,
+       ROUND(100.0 * COUNT(a.customer_id) / m.customers, 1) AS retention_pct
+FROM observable m LEFT JOIN activity a
+    ON a.cohort_month = m.cohort_month
+   AND a.months_since_first = m.months_since_first
+GROUP BY m.cohort_month, m.months_since_first, m.customers;
 
 CREATE VIEW customer_rfm AS
 SELECT customer_id, COUNT(*) AS frequency, ROUND(SUM(revenue), 2) AS monetary_gbp,
