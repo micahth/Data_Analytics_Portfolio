@@ -2,8 +2,12 @@
 rm(list = ls())
 
 # Run from this folder (setwd to it, or open the folder as the RStudio project).
-# Requires: readxl (and caret for the MLR script). See ../README.md.
+# Requires: readxl. See README.md. Scatterplots are saved to
+# outputs/nfl_preanalysis_plots.pdf.
 library(readxl)
+
+dir.create("outputs", showWarnings = FALSE)
+pdf("outputs/nfl_preanalysis_plots.pdf", width = 7, height = 5)
 
 nfl_R <- as.data.frame(read_excel("modified_nfl_team_stats_2003_2023.xlsx"))
 
@@ -156,3 +160,5 @@ summary(model12)
 
 model13<- lm(win_loss_perc ~ penalties_per_game + penalties_yds_per_game, data = nfl_R)
 summary(model13)
+
+dev.off()

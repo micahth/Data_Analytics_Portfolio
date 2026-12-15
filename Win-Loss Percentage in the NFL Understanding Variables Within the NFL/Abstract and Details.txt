@@ -1,10 +1,9 @@
 Win-Loss Percentage in the NFL: Understanding Variables Within the NFL 
 
-Abstract: To achieve success, National Football League (NFL) teams seek advantages by using statistical analysis to understand what factors are correlated with a greater number of victories.
-This project delves deeper into identifying key statistical variables that significantly influence an NFL team's win/loss ratio. This study employs multiple regression techniques to develop predictive models between offensive statistics and an increased win percentage.
+Abstract: This project asks which team statistics are associated with National Football League (NFL) win percentage in the same season, and whether a season's statistics can predict the next one, using 672 team-seasons from 2003 to 2023. Models are trained on 2003-2018 and tested on 2019-2023. Leaving out points, touchdowns and scoring percentage, which nearly restate the outcome, offensive statistics still explain about 65% of the variation in same-season win percentage and predict held-out seasons within about 0.097 (roughly 1.6 games in a 17-game season). Predicting the next season is much harder: last season's win percentage regressed toward the league average was the most accurate forecast (0.138), and a lasso over every statistic, cross-validated by season, did no better. These are associations, not causal effects.
 
 Citation: Thomas, M; Holmquist, M; Tyler, B. (2024). Win-Loss Percentage in the NFL: Understanding Variables Within the NFL. GitHub. https://github.com/micahth/Data_Analytics_Portfolio/tree/main/Win-Loss%20Percentage%20in%20the%20NFL%20Understanding%20Variables%20Within%20the%20NFL
 
-Techniques Used: Data Analysis, Linear Regression, Stepwise Regression
+Techniques Used: Linear Regression, Stepwise Regression, Lasso and Ridge Regression, Season-Blocked Cross-Validation, Pythagorean Expectation
 
 Tools Used: Microsoft Excel, Microsoft PowerPoint, R

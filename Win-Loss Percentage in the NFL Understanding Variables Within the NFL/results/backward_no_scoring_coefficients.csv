@@ -1,0 +1,12 @@
+"term","estimate"
+"(Intercept)",0.62985
+"plays_offense_per_game",-0.05376
+"yds_per_play_offense",0.09125
+"turnovers_per_game",0.20953
+"first_downs_per_game",0.02548
+"pass_cmp_per_game",0.01285
+"pass_att_per_game",0.03005
+"rush_att_per_game",0.06348
+"rush_yds_per_att",-0.10719
+"penalties_yds_per_game",-0.00098
+"turnover_pct",-0.04262

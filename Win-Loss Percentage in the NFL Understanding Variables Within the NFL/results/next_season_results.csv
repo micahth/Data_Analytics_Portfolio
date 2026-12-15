@@ -1,0 +1,8 @@
+"model","test_mae","games_per_17"
+"No-skill baseline (training mean)",0.151,2.57
+"Last season's win percentage, unchanged",0.163,2.77
+"Last season's Pythagorean expectation, unchanged",0.147,2.5
+"Last season's win percentage, regressed toward the mean",0.138,2.35
+"Last season's Pythagorean expectation, regressed toward the mean",0.139,2.36
+"Lasso, all statistics (lambda chosen by season-blocked CV)",0.143,2.43
+"Ridge, all statistics (lambda chosen by season-blocked CV)",0.142,2.41

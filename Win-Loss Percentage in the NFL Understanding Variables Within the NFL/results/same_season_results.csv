@@ -1,0 +1,8 @@
+"model","predictors","training_r2","test_mae"
+"No-skill baseline (training mean)",0,NA,0.151
+"Pythagorean expectation (uses points)",1,0.837,0.069
+"With points scored and allowed (comparison only)",22,0.855,0.069
+"Without points, with touchdowns and scoring % (2024 version)",20,0.694,0.094
+"Without points or scoring stats: all variables",17,0.648,0.097
+"Without points or scoring stats: backward stepwise",10,0.646,0.098
+"Without points or scoring stats: forward stepwise",6,0.616,0.104
