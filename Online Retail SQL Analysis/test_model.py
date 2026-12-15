@@ -104,6 +104,27 @@ class ModelTests(unittest.TestCase):
         ).fetchall(), [("1", "C1")])
         self.assertEqual(con.execute("SELECT COUNT(*) FROM orders").fetchone()[0], 5)
 
+    def test_ninety_day_retention_uses_a_fixed_window(self):
+        con = self.make_adapter()
+        day = 1440
+        rows = [
+            # A: returns after 30 days. B: second order the same day only.
+            # C: returns after 120 days. D: first order too late for 90 days of follow-up.
+            line(1, "1", "A", "2020-01", 0, 1),
+            line(2, "2", "A", "2020-02", 30 * day, 1),
+            line(3, "3", "B", "2020-01", 10, 1),
+            line(4, "4", "B", "2020-01", 20, 1),
+            line(5, "5", "C", "2020-01", 100, 1),
+            line(6, "6", "C", "2020-05", 120 * day, 1),
+            line(7, "7", "D", "2020-06", 150 * day, 1),
+            line(8, "8", "E", "2020-07", 200 * day, 1),
+        ]
+        con.db.executemany("INSERT INTO raw_transactions VALUES (?,?,?,?,?,?,?,?,?,?,?)", rows)
+        build_model(con)
+        self.assertEqual(con.execute(
+            "SELECT cohort_month, customers, returned_90d FROM cohort_retention_90d"
+        ).fetchall(), [("2020-01", 3, 1)])
+
     def test_country_threshold_and_non_product_codes(self):
         con = self.make_adapter()
         rows = [line(i, str(i), "A", "2020-01", i, 1)
@@ -133,6 +154,38 @@ class DuckDBModelTests(ModelTests):
                 return self.db.execute(query, parameters)
 
         return Adapter(db)
+
+
+@unittest.skipUnless(importlib.util.find_spec("duckdb") and importlib.util.find_spec("sklearn"),
+                     "DuckDB or scikit-learn is not installed")
+class ChurnFeatureTests(unittest.TestCase):
+    def test_snapshot_features_use_only_the_past_and_label_the_next_90_days(self):
+        import duckdb
+
+        from churn_model import snapshot_frame
+
+        day = 1440
+        db = duckdb.connect(":memory:")
+        db.execute(SCHEMA)
+        rows = [
+            line(1, "1", "A", "2020-01", 0, 1, 100),
+            line(2, "2", "A", "2020-04", 100 * day, 1, 50),   # A returns inside the window
+            line(3, "3", "B", "2020-01", 10 * day, 1, 20),    # B never returns
+            line(4, "4", "C", "2020-01", 20 * day, 1, 30),
+            line(5, "5", "C", "2020-08", 200 * day, 1, 30),   # C returns after the window
+        ]
+        db.executemany("INSERT INTO raw_transactions VALUES (?,?,?,?,?,?,?,?,?,?,?)", rows)
+
+        class Adapter:
+            def execute(self, query, parameters=()):
+                return db.execute(query, parameters)
+
+        build_model(Adapter())
+        frame = snapshot_frame(db, 50 * day).set_index("customer_id")
+        self.assertEqual(frame.churned.to_dict(), {"A": 0, "B": 1, "C": 1})
+        self.assertEqual(frame.loc["A", "frequency"], 1)  # the day-100 order is not a feature
+        self.assertAlmostEqual(frame.loc["B", "recency_days"], 40.0)
+        self.assertEqual(frame.loc["B", "segment"], "Recent one-order")
 
 
 def audit_real_csv(path):

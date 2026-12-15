@@ -1,0 +1,4 @@
+duckdb==1.4.3
+numpy
+pandas
+scikit-learn==1.7.2

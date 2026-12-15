@@ -110,6 +110,33 @@ SELECT cohort_month, COUNT(DISTINCT customer_id) AS customers,
 FROM customer_cohort_orders
 GROUP BY cohort_month;
 
+-- Fixed-window retention: did the customer order again between 1 and 90 days
+-- after their first observed order? Unlike returned_later_pct, every customer
+-- gets the same follow-up, so cohorts can be compared. Only cohort months in
+-- which every customer has a full 90 days of follow-up are reported.
+CREATE VIEW customer_first_orders AS
+SELECT customer_id, MIN(invoice_minute) AS first_minute,
+       MIN(invoice_month) AS cohort_month
+FROM customer_orders GROUP BY customer_id;
+
+CREATE VIEW cohort_retention_90d AS
+SELECT f.cohort_month, COUNT(*) AS customers,
+       SUM(CASE WHEN EXISTS (
+             SELECT 1 FROM customer_orders o
+             WHERE o.customer_id = f.customer_id
+               AND o.invoice_minute >= f.first_minute + 1440
+               AND o.invoice_minute <= f.first_minute + 90 * 1440
+           ) THEN 1 ELSE 0 END) AS returned_90d,
+       ROUND(100.0 * SUM(CASE WHEN EXISTS (
+             SELECT 1 FROM customer_orders o
+             WHERE o.customer_id = f.customer_id
+               AND o.invoice_minute >= f.first_minute + 1440
+               AND o.invoice_minute <= f.first_minute + 90 * 1440
+           ) THEN 1 ELSE 0 END) / COUNT(*), 1) AS returned_90d_pct
+FROM customer_first_orders f CROSS JOIN dataset_bounds b
+GROUP BY f.cohort_month
+HAVING MAX(f.first_minute) + 90 * 1440 <= MAX(b.last_minute);
+
 CREATE VIEW customer_rfm AS
 SELECT customer_id, COUNT(*) AS frequency, ROUND(SUM(revenue), 2) AS monetary_gbp,
        CAST(FLOOR((MAX(b.last_minute) - MAX(invoice_minute)) / 1440.0) AS INTEGER)

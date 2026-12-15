@@ -1,0 +1,4 @@
+method,train_snapshot,test_snapshot,customers,churn_rate,flagged,precision,recall,roc_auc,avg_precision
+RFM rule: no order in the last 90 days,2011-06-12 12:50,2011-09-10 12:50,3368,0.43,1469,0.587,0.595,0.683,0.592
+"Logistic regression, same number flagged",2011-06-12 12:50,2011-09-10 12:50,3368,0.43,1469,0.624,0.633,0.741,0.635
+"Gradient boosting, same number flagged",2011-06-12 12:50,2011-09-10 12:50,3368,0.43,1469,0.624,0.632,0.734,0.616

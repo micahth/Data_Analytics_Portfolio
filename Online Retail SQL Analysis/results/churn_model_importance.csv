@@ -1,0 +1,11 @@
+feature,avg_precision_drop,std
+monetary_gbp,0.0316,0.0054
+frequency,0.01,0.0047
+recency_days,0.0068,0.0053
+distinct_products,0.0046,0.0044
+revenue_last_90d_gbp,0.0038,0.0024
+uk_customer,0.0021,0.0015
+avg_order_gbp,0.0011,0.004
+orders_last_90d,0.0008,0.0037
+mean_gap_days,-0.0007,0.0015
+tenure_days,-0.0022,0.0047

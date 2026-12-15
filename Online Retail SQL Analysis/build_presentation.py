@@ -184,7 +184,9 @@ def make_slides(con):
     """).fetchone()[0]
     reversals = con.execute("SELECT COUNT(*) FROM matched_reversals").fetchone()[0]
     monthly = read_csv("monthly_revenue.csv")
-    cohorts = read_csv("cohort_retention.csv")
+    cohorts = read_csv("cohort_retention_90d.csv")
+    churn = {r["method"].split(":")[0].split(",")[0]: r for r in read_csv("churn_model_metrics.csv")}
+    churn_segments = {r["segment"]: r for r in read_csv("churn_model_by_rfm_segment.csv")}
     segments = read_csv("customer_segments.csv")
     countries = read_csv("country_revenue.csv")[:8]
     products_result = con.execute("""
@@ -299,19 +301,19 @@ def make_slides(con):
           10, MUTED)
     slides.append(s)
 
-    s = Slide(5, "Repeat customers: what the observed cohorts say")
+    s = Slide(5, "Repeat customers: 90-day return rate by first month")
     s.add("cohort intro", 0.68, 1.38, 11.9, 0.48,
-          "Share of known-ID customers with a later-month purchase, grouped by first observed month.",
+          "Share of known-ID customers who ordered again 1–90 days after their first observed order.",
           13, INK)
-    s.horizontal_bars(cohorts, 1.0, 1.92, 1.2, 7.0, 0.33,
-                      100, "returned_later_pct", "cohort_month",
-                      lambda r: f"{float(r['returned_later_pct']):.1f}%  "
-                                f"({int(r['returned_later']):,}/{int(r['customers']):,})")
-    s.add("cohort definition", 0.8, 6.32, 11.5, 0.25,
-          "Return = later calendar-month purchase. Customer analyses use known IDs only (406,829 of 541,909 rows; about 75%).",
+    s.horizontal_bars(cohorts, 1.0, 1.98, 1.2, 7.0, 0.42,
+                      100, "returned_90d_pct", "cohort_month",
+                      lambda r: f"{float(r['returned_90d_pct']):.1f}%  "
+                                f"({int(r['returned_90d']):,}/{int(r['customers']):,})")
+    s.add("cohort definition", 0.8, 6.02, 11.5, 0.25,
+          "Every customer gets the same 90-day window, so cohorts are comparable. Cohorts from September 2011 on lack 90 days of follow-up and are left out.",
           9, MUTED)
-    s.add("cohort caution", 0.8, 6.62, 11.5, 0.32,
-          "Later cohorts have less follow-up; December 2011 is partial. Rates are not directly comparable or predictive.",
+    s.add("cohort caution", 0.8, 6.32, 11.5, 0.5,
+          "December 2010 includes long-standing customers whose first order predates the data, which likely inflates its rate. Customer analyses use known IDs only (406,829 of 541,909 rows; about 75%).",
           9, MUTED)
     slides.append(s)
 
@@ -336,7 +338,36 @@ def make_slides(con):
           9, MUTED)
     slides.append(s)
 
-    s = Slide(7, "Products with the most observed repeat orders")
+    rule, logit, gbm = churn["RFM rule"], churn["Logistic regression"], churn["Gradient boosting"]
+    s = Slide(7, "Predicting who lapses: a model against the RFM rule")
+    s.add("churn intro", 0.68, 1.38, 11.9, 0.48,
+          f"Who will not order in the 90 days after {rule['test_snapshot'][:10]}? Trained on an earlier snapshot; "
+          f"{float(rule['churn_rate']):.0%} of {int(rule['customers']):,} customers lapsed.",
+          13, INK)
+    for i, (label, row, accent) in enumerate([
+        ("RFM rule: 90+ days since last order", rule, MUTED),
+        ("Logistic regression", logit, TEAL),
+        ("Gradient boosting", gbm, TEAL),
+    ]):
+        s.card(0.8 + i * 3.95, 2.05, 3.7, label, f"{float(row['precision']):.0%} precision",
+               f"ROC AUC {float(row['roc_auc']):.2f} · {int(row['flagged']):,} flagged", accent)
+    one_order = churn_segments["Recent one-order"]
+    gain = 100 * (float(logit["precision"]) - float(rule["precision"]))
+    s.add("churn takeaway", 0.8, 3.65, 11.5, 1.1,
+          f"The rule cannot flag recent one-order customers, yet {float(one_order['churn_rate']):.0%} of them lapsed. "
+          f"At the same number of flags, the gradient boosting model picks {int(one_order['model_flagged']):,} of them, "
+          f"and logistic regression's precision is {gain:.1f} points higher than the rule's.",
+          12, NAVY, True, fill=MINT, rounded=True)
+    s.add("churn method", 0.8, 5.0, 11.5, 0.9,
+          "Features: recency, frequency, spend, tenure, average order, last-90-day activity, gap between orders, distinct products and UK flag, all from orders before the snapshot. "
+          "Both models are compared with the rule at the same number of flagged customers.",
+          10, MUTED)
+    s.add("churn caution", 0.8, 6.05, 11.5, 0.6,
+          "One test window in 2011, so the gain is modest and unproven over time. A score says who is likely to lapse, not whether outreach would change it; that needs a holdout test.",
+          9, MUTED)
+    slides.append(s)
+
+    s = Slide(8, "Products with the most observed repeat orders")
     s.add("product intro", 0.68, 1.38, 11.9, 0.48,
           "Later purchase of the same stock code by the same identified customer.",
           13, INK)
@@ -354,12 +385,12 @@ def make_slides(con):
           11, NAVY, True, fill=MINT, rounded=True)
     slides.append(s)
 
-    s = Slide(8, "Three testable actions—no unsupported marketing claims")
+    s = Slide(9, "Three testable actions—no unsupported marketing claims")
     actions = [
         ("1", "Protect high-value repeat relationships",
          "1,311 customers generated £6.77m in observed known-customer gross sales. Interview and test service/availability improvements with a holdout."),
-        ("2", "Test a measured win-back",
-         "598 historical at-risk repeat customers generated £674k. Randomize outreach and compare incremental orders against a no-contact group."),
+        ("2", "Test a measured win-back, targeted by the model",
+         "598 historical at-risk repeat customers generated £674k. Target by lapse score rather than the 90-day rule, randomize outreach and compare incremental orders against a no-contact group."),
         ("3", "Test availability for repeat products",
          f"85123A had {int(p['reorder_orders']):,} later same-item orders. Monitor stock-outs and repeat orders; measure lift before scaling."),
     ]
@@ -414,6 +445,17 @@ def rewrite_deck(slide_xml):
             match = re.fullmatch(r"slides/slide(\d+)\.xml", target)
             if match and int(match.group(1)) > len(slides):
                 rels.remove(relationship)
+    existing = {relationship.get("Id"): relationship for relationship in rels}
+    for i in range(len(slides)):
+        if f"rId{i + 2}" in existing:
+            if existing[f"rId{i + 2}"].get("Target") != f"slides/slide{i + 1}.xml":
+                raise ValueError(f"rId{i + 2} is already used for something other than slide {i + 1}")
+        else:
+            ET.SubElement(rels, q(REL, "Relationship"), {
+                "Id": f"rId{i + 2}",
+                "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide",
+                "Target": f"slides/slide{i + 1}.xml",
+            })
     files["ppt/_rels/presentation.xml.rels"] = ET.tostring(
         rels, encoding="utf-8", xml_declaration=True
     )
@@ -423,7 +465,19 @@ def rewrite_deck(slide_xml):
         match = re.fullmatch(r"/ppt/slides/slide(\d+)\.xml", override.get("PartName", ""))
         if match and int(match.group(1)) > len(slides):
             content.remove(override)
+    parts = {override.get("PartName") for override in content}
+    CT = "http://schemas.openxmlformats.org/package/2006/content-types"
+    for i in range(len(slides)):
+        if f"/ppt/slides/slide{i + 1}.xml" not in parts:
+            ET.SubElement(content, f"{{{CT}}}Override", {
+                "PartName": f"/ppt/slides/slide{i + 1}.xml",
+                "ContentType": "application/vnd.openxmlformats-officedocument.presentationml.slide+xml",
+            })
+    # PowerPoint and LibreOffice expect [Content_Types].xml in the default
+    # namespace (no ns0: prefixes), so map it to "" just for this file.
+    ET.register_namespace("", CT)
     files["[Content_Types].xml"] = ET.tostring(content, encoding="utf-8", xml_declaration=True)
+    ET.register_namespace("", REL)
 
     with tempfile.NamedTemporaryFile(dir=DECK.parent, suffix=".pptx", delete=False) as tmp:
         tmp_path = Path(tmp.name)

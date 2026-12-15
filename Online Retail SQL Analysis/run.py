@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent
 EXPORTS = {
     "monthly_revenue": "SELECT * FROM monthly_revenue ORDER BY month",
     "cohort_retention": "SELECT * FROM cohort_retention ORDER BY cohort_month",
+    "cohort_retention_90d": "SELECT * FROM cohort_retention_90d ORDER BY cohort_month",
     "customer_segments": "SELECT * FROM segment_summary ORDER BY revenue_gbp DESC, segment",
     "top_products": """SELECT p.*, COALESCE(r.reorder_orders, 0) AS reorder_orders,
                               COALESCE(r.reorder_customers, 0) AS reorder_customers,

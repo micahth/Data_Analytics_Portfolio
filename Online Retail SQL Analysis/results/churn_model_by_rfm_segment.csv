@@ -1,0 +1,6 @@
+segment,customers,churn_rate,mean_model_score,model_flagged,rule_flagged
+Inactive one-order,953,0.652,0.732,893,953
+Recent one-order,412,0.551,0.681,269,0
+At-risk repeat,516,0.467,0.6,210,516
+Active repeat,670,0.376,0.497,97,0
+High-value repeat,817,0.132,0.167,0,0
