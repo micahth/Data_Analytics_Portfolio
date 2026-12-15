@@ -1,6 +1,6 @@
 # Data Analytics Portfolio
 
-Micah Holmquist: data analysis with **SQL, Python, R, Stata and Tableau**.
+Micah Holmquist: data analysis with **SQL, Python, R, and Stata.**.
 
 ## Featured projects
 
