@@ -1,22 +1,22 @@
 # Data Analytics Portfolio
 
-Micah Holmquist: data analysis with **SQL, Python, R, Stata and Tableau**.
+Micah Holmquist: data analysis with **SQL, Python, R and Stata**.
 
 ## Featured projects
 
 | Project | What it shows | Tools |
 |---|---|---|
-| [ICE arrests and detention, 2023–2026](https://github.com/micahth/ice-data) | Reproducible pipeline over 650,000+ records: cleaning, trend analysis, regression with uncertainty, forecasting with backtests, automated tests | Python, pandas, statsmodels, GitHub Actions |
-| [Medicare claims cost and utilization](https://github.com/micahth/claims-cost-utilization) | Health-plan metrics (PMPM, high-cost members, 30-day readmissions, chronic-condition cost) with a Tableau dashboard | DuckDB SQL, Python, Tableau |
-| [Bank account application fraud](Authorized%20Push%20Payment%20Fraud%20and%20Data%20Analytics/README.md) | Cost-sensitive classification with a time-based split and results at the real-world fraud rate | R (random forest, KNN, decision tree) |
+| [ICE arrests and detention, 2023–2026](https://github.com/micahth/ice-data) | Reproducible pipeline over 650,000+ records: cleaning, trend analysis, survival analysis, regression with uncertainty, forecasting backtests in which no model beat last month's value, automated tests | Python, pandas, statsmodels, Streamlit, GitHub Actions |
+| [Medicare claims cost and utilization](https://github.com/micahth/claims-cost-utilization) | Health-plan metrics (PMPM, high-cost members, 30-day readmissions, chronic-condition cost), a high-cost member model with about 11 times the base-rate hit rate, and an HTML dashboard generated from the query results | DuckDB SQL, Python, scikit-learn |
+| [Bank account application fraud](Bank%20Account%20Application%20Fraud/README.md) | Cost-sensitive classification with a time-based split, results at the real-world fraud rate, the BAF benchmark metric and an age fairness audit | R (LightGBM, random forest, logistic regression, KNN, decision tree) |
 
 ## More projects in this repository
 
 | Project | Question | Tools |
 |---|---|---|
-| [Online retail SQL analysis](Retail%20Sales%20Data%20Presentation/README.md) | What do cleaned orders show about monthly sales, repeat customers and products? | DuckDB SQL, Python |
-| [Renaissance Zones](Renaissance%20Zones%2C%20Economic%20Variables%2C%20and%20Property%20Crime%20in%20the%20Counties%20of%20Michigan/README.md) | Are Michigan tax-incentive zones linked to employment and income, and those to property crime? (2017 thesis, reproduced in Python) | Stata, Python |
-| [NFL win-loss](Win-Loss%20Percentage%20in%20the%20NFL%20Understanding%20Variables%20Within%20the%20NFL/README.md) | Which team statistics are associated with win percentage? (group class project) | R |
+| [Online retail SQL analysis](Online%20Retail%20SQL%20Analysis/README.md) | What do cleaned orders show about sales and repeat customers, and can a churn model beat the RFM rule? | DuckDB SQL, Python, scikit-learn |
+| [Renaissance Zones](Renaissance%20Zones%2C%20Economic%20Variables%2C%20and%20Property%20Crime%20in%20the%20Counties%20of%20Michigan/README.md) | Are Michigan tax-incentive zones linked to employment and income, and those to property crime? (2017 thesis, reproduced in Python, with a wild cluster bootstrap and synthetic controls) | Stata, Python |
+| [NFL win-loss](Win-Loss%20Percentage%20in%20the%20NFL%20Understanding%20Variables%20Within%20the%20NFL/README.md) | Which team statistics are associated with win percentage, and can they predict next season? (group class project, revised) | R (lasso, ridge) |
 
 Each project README gives the question, answer, data source and instructions to reproduce the results.
 

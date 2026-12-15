@@ -4,6 +4,7 @@ library(rpart)
 library(class)
 library(pROC)
 library(ggplot2)
+library(lightgbm)
 
 set.seed(123)
 
@@ -127,6 +128,13 @@ pr_auc_at_prevalence <- function(truth, probability, target_rate) {
   sum(diff(c(0, recall)) * precision)
 }
 
+# Smallest score threshold whose false positive rate is at most `target_fpr`
+# (alert when score > threshold). With tied scores the realized rate can be
+# lower than the target, so it is reported alongside.
+fpr_threshold <- function(probability, is_fraud, target_fpr) {
+  as.numeric(stats::quantile(probability[!is_fraud], 1 - target_fpr, type = 1))
+}
+
 evaluate_model <- function(name, truth, sample_probability, threshold) {
   adjusted_probability <- adjust_prevalence(
     sample_probability,
@@ -146,10 +154,16 @@ evaluate_model <- function(name, truth, sample_probability, threshold) {
     direction = "<",
     quiet = TRUE
   )))
+  # Recall at a 5% false positive rate, the headline metric of the BAF
+  # benchmark (Jesus et al., 2022). Rebalancing does not change it, because it
+  # is computed within each class.
+  fpr_5_threshold <- fpr_threshold(adjusted_probability, is_fraud, 0.05)
   data.frame(
     Model = name,
     Threshold = threshold,
     ROC_AUC = roc_auc,
+    Recall_at_5pct_FPR = mean(adjusted_probability[is_fraud] > fpr_5_threshold),
+    FPR_at_5pct_threshold = mean(adjusted_probability[!is_fraud] > fpr_5_threshold),
     PR_AUC_at_1_1pct = pr_auc_at_prevalence(
       truth, adjusted_probability, source_prevalence
     ),
@@ -318,6 +332,65 @@ knn_test_prediction <- class::knn(
 )
 knn_test_probability <- probability_from_knn(knn_test_prediction)
 
+# Logistic regression: a linear baseline on the same inputs.
+logit_model <- stats::glm(model_formula, data = train_data, family = stats::binomial())
+logit_val_probability <- adjust_prevalence(
+  stats::predict(logit_model, newdata = val_data, type = "response"),
+  mean(train_data$fraud_bool == "potential_fraud"),
+  source_prevalence
+)
+logit_threshold <- choose_cost_threshold(val_data$fraud_bool, logit_val_probability)
+logit_test_probability <- stats::predict(logit_model, newdata = test_data, type = "response")
+
+# LightGBM: gradient-boosted trees, the model family the BAF paper benchmarks.
+# Categorical inputs are passed as integer codes and declared categorical.
+lgb_matrix <- function(split_data) {
+  features <- split_data[, feature_names, drop = FALSE]
+  for (feature in factor_features) {
+    features[[feature]] <- as.integer(features[[feature]]) - 1L
+  }
+  as.matrix(features)
+}
+lgb_train <- lightgbm::lgb.Dataset(
+  lgb_matrix(train_data),
+  label = as.integer(train_data$fraud_bool == "potential_fraud"),
+  categorical_feature = factor_features
+)
+lgb_valid <- lightgbm::lgb.Dataset.create.valid(
+  lgb_train,
+  lgb_matrix(val_data),
+  label = as.integer(val_data$fraud_bool == "potential_fraud")
+)
+leaves_grid <- c(15, 31, 63)
+lgb_models <- vector("list", length(leaves_grid))
+lgb_validation_auc <- numeric(length(leaves_grid))
+for (i in seq_along(leaves_grid)) {
+  lgb_models[[i]] <- lightgbm::lgb.train(
+    params = list(
+      objective = "binary", metric = "auc", learning_rate = 0.03,
+      num_leaves = leaves_grid[i], min_data_in_leaf = 50,
+      feature_fraction = 0.8, bagging_fraction = 0.8, bagging_freq = 1,
+      lambda_l2 = 1, seed = 123, deterministic = TRUE, num_threads = 2,
+      verbosity = -1
+    ),
+    data = lgb_train,
+    nrounds = 3000,
+    valids = list(validation = lgb_valid),
+    early_stopping_rounds = 100,
+    verbose = -1
+  )
+  lgb_validation_auc[i] <- lgb_models[[i]]$best_score
+}
+best_lgb_index <- which.max(lgb_validation_auc)
+best_lgb <- lgb_models[[best_lgb_index]]
+lgb_val_probability <- adjust_prevalence(
+  predict(best_lgb, lgb_matrix(val_data)),
+  mean(train_data$fraud_bool == "potential_fraud"),
+  source_prevalence
+)
+lgb_threshold <- choose_cost_threshold(val_data$fraud_bool, lgb_val_probability)
+lgb_test_probability <- predict(best_lgb, lgb_matrix(test_data))
+
 summary_test <- rbind(
   evaluate_model(
     "Decision tree",
@@ -336,6 +409,21 @@ summary_test <- rbind(
     test_data$fraud_bool,
     knn_test_probability,
     knn_threshold
+  ),
+  evaluate_model(
+    "Logistic regression",
+    test_data$fraud_bool,
+    logit_test_probability,
+    logit_threshold
+  ),
+  evaluate_model(
+    paste0(
+      "LightGBM (", leaves_grid[best_lgb_index], " leaves, ",
+      best_lgb$best_iter, " rounds)"
+    ),
+    test_data$fraud_bool,
+    lgb_test_probability,
+    lgb_threshold
   )
 )
 summary_test <- summary_test[order(-summary_test$ROC_AUC), ]
@@ -353,6 +441,60 @@ write.csv(
 
 cat("\nHeld-out month 7 test results:\n")
 print(summary_test, row.names = FALSE)
+
+# Fairness audit: false positive rates for applicants aged 50 and over against
+# those under 50, the age split used in the BAF paper's predictive-equality
+# check. A false positive means an honest applicant is sent to manual review.
+# Rates are computed within each class, so rebalancing does not affect them.
+age_group <- ifelse(test_data$customer_age >= 50, "50 and over", "Under 50")
+test_scores <- list(
+  "Decision tree" = list(tree_test_probability, tree_threshold),
+  "Random forest" = list(rf_test_probability, rf_threshold),
+  "KNN" = list(knn_test_probability, knn_threshold),
+  "Logistic regression" = list(logit_test_probability, logit_threshold),
+  "LightGBM" = list(lgb_test_probability, lgb_threshold)
+)
+is_fraud_test <- test_data$fraud_bool == "potential_fraud"
+fairness <- do.call(rbind, lapply(names(test_scores), function(name) {
+  adjusted <- adjust_prevalence(
+    test_scores[[name]][[1]],
+    mean(train_data$fraud_bool == "potential_fraud"),
+    source_prevalence
+  )
+  rules <- list(
+    "Cost-based threshold" = adjusted >= test_scores[[name]][[2]],
+    "5% overall FPR" = adjusted > fpr_threshold(adjusted, is_fraud_test, 0.05)
+  )
+  do.call(rbind, lapply(names(rules), function(rule) {
+    alert <- rules[[rule]]
+    rates <- vapply(c("Under 50", "50 and over"), function(group) {
+      honest <- !is_fraud_test & age_group == group
+      fraud <- is_fraud_test & age_group == group
+      c(fpr = mean(alert[honest]), recall = mean(alert[fraud]),
+        honest_n = sum(honest), fraud_n = sum(fraud))
+    }, numeric(4))
+    data.frame(
+      Model = name,
+      Threshold_rule = rule,
+      FPR_under_50 = rates["fpr", "Under 50"],
+      FPR_50_and_over = rates["fpr", "50 and over"],
+      FPR_ratio_lower_to_higher = min(rates["fpr", ]) / max(rates["fpr", ]),
+      Recall_under_50 = rates["recall", "Under 50"],
+      Recall_50_and_over = rates["recall", "50 and over"],
+      Honest_under_50 = rates["honest_n", "Under 50"],
+      Honest_50_and_over = rates["honest_n", "50 and over"],
+      Fraud_under_50 = rates["fraud_n", "Under 50"],
+      Fraud_50_and_over = rates["fraud_n", "50 and over"],
+      stringsAsFactors = FALSE
+    )
+  }))
+}))
+fairness[] <- lapply(fairness, function(column) {
+  if (is.numeric(column)) round(column, 4) else column
+})
+write.csv(fairness, "outputs/fairness_by_age.csv", row.names = FALSE)
+cat("\nFalse positive rates by age group:\n")
+print(fairness, row.names = FALSE)
 
 importance <- randomForest::importance(best_rf, type = 1, scale = FALSE)
 importance_data <- data.frame(
