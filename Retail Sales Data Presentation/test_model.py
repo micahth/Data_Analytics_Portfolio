@@ -64,6 +64,11 @@ class ModelTests(unittest.TestCase):
         self.assertEqual(con.execute(
             "SELECT customers, returned_later FROM cohort_retention WHERE cohort_month='2020-01'"
         ).fetchone(), (1, 1))
+        # 2020-03 is the partial final month, so the matrix stops at month 1.
+        self.assertEqual(con.execute(
+            "SELECT months_since_first, customers, active_customers, retention_pct "
+            "FROM cohort_retention_matrix ORDER BY months_since_first"
+        ).fetchall(), [(0, 1, 1, 100.0), (1, 1, 1, 100.0)])
         self.assertEqual(con.execute(
             "SELECT segment FROM customer_segments WHERE customer_id='A'"
         ).fetchone()[0], "High-value repeat")

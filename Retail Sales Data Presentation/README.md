@@ -24,6 +24,10 @@ Cleaned gross sales rise from about £0.5–0.8m a month in early 2011 to £1.50
 
 1,311 high-value repeat customers generate £6.77m of the £8.62m in sales to identifiable customers.
 
+![Monthly customer retention by first-purchase cohort](figures/cohort_retention_heatmap.png)
+
+Each row is a group of customers who first bought in the same month; each cell is the share of that group who ordered again a given number of months later. Between 15% and 24% of every 2011 cohort ordered in the month after their first purchase. Retention then holds roughly flat instead of decaying, and 9 of the 10 cohorts with more than one month of follow-up reach their highest rate in November 2011 (the diagonal edge of the triangle). The return pattern seems to follow the shopping calendar more than the time since a customer's first order. The December 2010 cohort retains better (32–50%), but it includes established customers whose earlier purchases fall before the data begin, so it is not a fair comparison with later cohorts.
+
 ## Three testable actions
 
 1. **Protect high-value repeat relationships.** Review what the 1,311 high-value customers need before designing a retention program; the data show what they buy, not why.
@@ -38,7 +42,7 @@ Files:
 
 - [`SQL_ANALYSIS.md`](SQL_ANALYSIS.md): cleaning rules, definitions and limitations.
 - [`model.sql`](model.sql): DuckDB views. [`run.py`](run.py) and [`extract.py`](extract.py) run the pipeline; [`test_model.py`](test_model.py) tests it in DuckDB and SQLite.
-- [`results/`](results/): aggregate CSV exports. [`figures/`](figures/): the charts above.
+- [`results/`](results/): aggregate CSV exports, including the cohort-by-month grid in [`cohort_retention_matrix.csv`](results/cohort_retention_matrix.csv). [`figures/`](figures/): the charts above; [`plot_cohort_heatmap.py`](plot_cohort_heatmap.py) draws the retention heatmap.
 - [`google_data_analytics_capstone_powerpoint.pptx`](google_data_analytics_capstone_powerpoint.pptx): presentation, rebuilt by [`build_presentation.py`](build_presentation.py).
 - `R_file_for_capstone.R`: the original Google Data Analytics capstone script, kept for history; it does not produce the current analysis.
 
@@ -51,6 +55,7 @@ python -m pip install -r requirements.txt
 python run.py "Online Retail.xlsx"
 python test_model.py
 python build_presentation.py
+python plot_cohort_heatmap.py
 ```
 
 The pipeline writes `outputs/retail.duckdb` and the CSV exports, and will not overwrite an existing output folder (use `--output PATH` for another run).
