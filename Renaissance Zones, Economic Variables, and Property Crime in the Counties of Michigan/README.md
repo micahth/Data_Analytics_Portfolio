@@ -22,6 +22,25 @@ Controls in every model: median age, percent Black, percent male. Models 1 and 2
 
 **Correction to the 2017 presentation.** The presentation's property-crime model reported a significant employment effect (−0.031, SE 0.011, p < 0.01). That model omitted year effects and used conventional standard errors. The replication reproduces it exactly (model 3a in `model_results.csv`). With year effects and county clustering, matching models 1 and 2, the employment effect is not significant, consistent with the paper's original conclusion.
 
+## Checks suited to few treated counties
+
+Only 14 of 83 counties are ever flagged, and conventional clustered standard errors can overstate precision when so few clusters are treated. [`few_treated_inference.py`](few_treated_inference.py) adds two checks.
+
+**Wild cluster bootstrap.** A wild cluster restricted bootstrap (Webb weights, 9,999 replications) imposes the null of no zone effect and compares the observed t-statistic with the bootstrap distribution. The borderline employment result weakens: p rises from 0.05 to 0.10. The income result stays far from significant (p = 0.34). Results are in [`wild_bootstrap_results.csv`](wild_bootstrap_results.csv).
+
+| Model | Zone estimate | Clustered p | Wild bootstrap p |
+|---|---:|---:|---:|
+| 1. Employment ratio | −0.023 | 0.05 | 0.10 |
+| 2. Log real per-capita income | −0.021 | 0.25 | 0.34 |
+
+**Synthetic control.** Each zone county is compared with a weighted mix of never-flagged counties chosen to match its employment or income path before the zone began. The same method is run on each never-flagged county as a placebo, and the shaded band shows the range of averages over random sets of 14 placebo counties.
+
+![Synthetic control gaps for zone counties against placebo averages](synthetic_control.png)
+
+Employment in the zone counties falls about 2 percentage points below its synthetic match within three years (−0.024 at year 3), at the edge of what placebo counties produce, and 11 of the 14 counties end up below their match. But the gap was already slightly negative in the year before designation, which fits zones being placed in counties that were already slipping at least as well as it fits an effect of the zones themselves. Two counties with weak pre-zone matches, Iosco and Ontonagon, account for much of the average. Income stays inside the placebo range throughout. County-level fits and gaps are in [`synthetic_control_counties.csv`](synthetic_control_counties.csv).
+
+Neither check changes the conclusion: there is no robust evidence that zone designation moved county employment or income. The placebo band is a yardstick, not a formal test, since zone placement was not random.
+
 ## Limitations
 
 - Zones are smaller than counties, so a county-level indicator mixes areas inside and outside the zone and can dilute localized effects.
@@ -33,6 +52,7 @@ An exploratory event study, timing sensitivity checks, fuller limitations and da
 ## Files
 
 - [`replicate_models.py`](replicate_models.py): reproduces all models (`pip install pandas linearmodels`, then `python replicate_models.py`).
+- [`few_treated_inference.py`](few_treated_inference.py): wild cluster bootstrap and synthetic controls (`pip install pandas numpy scipy matplotlib`, then `python few_treated_inference.py`; about 30 seconds).
 - [`model_results.csv`](model_results.csv): coefficients, standard errors and p-values for every model.
 - [`analysis.do`](analysis.do): the same models in Stata, plus extended specifications.
 - [`HolmquistData.dta`](HolmquistData.dta): analysis dataset.

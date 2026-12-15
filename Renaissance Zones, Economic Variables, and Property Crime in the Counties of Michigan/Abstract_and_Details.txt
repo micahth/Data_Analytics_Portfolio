@@ -1,9 +1,9 @@
 Renaissance Zones, Economic Variables, and Property Crime in the Counties of Michigan
 
-Abstract: This paper asks whether Michigan Renaissance Zone tax incentives are linked to changes in county employment and income, and whether employment and income are linked to property crime. Using county fixed-effects regressions for 83 Michigan counties from 1985 to 2010, with year effects and county-clustered standard errors, it finds no robust link in either case: zone designation shows no significant association with income and only a borderline association with employment, and neither employment nor income is significantly associated with property crime. The models were reproduced in Python in 2026.
+Abstract: This paper asks whether Michigan Renaissance Zone tax incentives are linked to changes in county employment and income, and whether employment and income are linked to property crime. Using county fixed-effects regressions for 83 Michigan counties from 1985 to 2010, with year effects and county-clustered standard errors, it finds no robust link in either case: zone designation shows no significant association with income and only a borderline association with employment, and neither employment nor income is significantly associated with property crime. The models were reproduced in Python in 2026, and two checks suited to the small number of treated counties were added: a wild cluster bootstrap, which weakens the borderline employment result (p = 0.10), and synthetic controls, which show employment in zone counties slipping below matched comparison counties at the edge of the placebo range, a pattern that began before designation.
 
 Citation: Holmquist, M. (2017). Renaissance Zones, Economic Variables, and Property Crime in the Counties of Michigan. GitHub. https://github.com/micahth/Data_Analytics_Portfolio/tree/main/Renaissance%20Zones%2C%20Economic%20Variables%2C%20and%20Property%20Crime%20in%20the%20Counties%20of%20Michigan
 
-Techniques Used: Panel Data, Fixed-Effects Regression, Clustered Standard Errors
+Techniques Used: Panel Data, Fixed-Effects Regression, Clustered Standard Errors, Wild Cluster Bootstrap, Synthetic Control
 
-Tools Used: Stata, Python (linearmodels), Microsoft Excel, Microsoft PowerPoint
+Tools Used: Stata, Python (linearmodels, SciPy), Microsoft Excel, Microsoft PowerPoint

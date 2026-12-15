@@ -1,0 +1,23 @@
+outcome,event_time,treated_counties,mean_gap_treated,placebo_mean_p05,placebo_mean_p95,placebo_counties
+Employment ratio,-5,14,-0.00127,-0.00236,0.00342,68
+Employment ratio,-4,14,-0.0033,-0.00259,0.0042,68
+Employment ratio,-3,14,-0.0011,-0.00242,0.00241,68
+Employment ratio,-2,14,-0.00085,-0.00275,0.00483,68
+Employment ratio,-1,14,-0.00475,-0.00414,0.00526,68
+Employment ratio,0,14,-0.01339,-0.00952,0.00961,68
+Employment ratio,1,14,-0.0123,-0.0154,0.01009,68
+Employment ratio,2,14,-0.01935,-0.01964,0.01114,68
+Employment ratio,3,14,-0.0236,-0.02151,0.01013,68
+Employment ratio,4,14,-0.02026,-0.02228,0.01164,68
+Employment ratio,5,14,-0.02149,-0.02326,0.01039,68
+Log real income per person,-5,14,0.00184,-0.00787,0.01603,68
+Log real income per person,-4,14,0.00211,-0.00991,0.01496,68
+Log real income per person,-3,14,-0.00184,-0.00933,0.01387,68
+Log real income per person,-2,14,-0.00021,-0.01143,0.0169,68
+Log real income per person,-1,14,-0.005,-0.01435,0.01851,68
+Log real income per person,0,14,-0.00959,-0.01475,0.02283,68
+Log real income per person,1,14,-0.01065,-0.01745,0.02716,68
+Log real income per person,2,14,-0.01109,-0.02366,0.0265,68
+Log real income per person,3,14,-0.01648,-0.02525,0.02671,68
+Log real income per person,4,14,-0.00917,-0.02991,0.02348,68
+Log real income per person,5,14,-0.01864,-0.03182,0.02468,68

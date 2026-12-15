@@ -1,0 +1,3 @@
+outcome,zone_estimate,clustered_t,wild_bootstrap_p,bootstrap_reps,weights,n,counties,treated_counties
+Employment ratio,-0.02282,-1.98,0.0958,9999,Webb six-point,2157,83,14
+Log real income per person,-0.02074,-1.155,0.3385,9999,Webb six-point,2157,83,14

@@ -1,0 +1,165 @@
+outcome,county,role,start_year,pre_rmspe,mean_gap_years_0_5,main_donors
+Employment ratio,Berrien,treated,1997,0.0,-0.01459,Isabella 0.20; Branch 0.11; Marquette 0.11; Oakland 0.10; Muskegon 0.08; Keweenaw 0.07; Washtenaw 0.06; Ottawa 0.05
+Employment ratio,Genesee,treated,1997,0.00926,-0.02843,Muskegon 0.59; Grand Traverse 0.16; Hillsdale 0.16; Ogemaw 0.09
+Employment ratio,Gogebic,treated,1997,0.00401,0.00879,Osceola 0.30; Eaton 0.19; Emmet 0.15; Keweenaw 0.15; Oscoda 0.14; Baraga 0.07
+Employment ratio,Gratiot,treated,1997,0.01549,-0.00976,Branch 0.30; Ogemaw 0.24; Ionia 0.21; Washtenaw 0.21
+Employment ratio,Houghton,treated,1997,0.00234,0.01017,St. Clair 0.27; Iron 0.14; Mason 0.11; Keweenaw 0.11; Otsego 0.11; Osceola 0.09; Dickinson 0.06; Baraga 0.05
+Employment ratio,Ingham,treated,1997,0.00915,-0.01964,Oakland 0.39; Washtenaw 0.38; Grand Traverse 0.22
+Employment ratio,Iosco,treated,1998,0.01416,-0.072,Arenac 0.38; Presque Isle 0.36; Washtenaw 0.20; Emmet 0.05
+Employment ratio,Kent,treated,1997,0.00375,0.00951,Washtenaw 0.33; Grand Traverse 0.22; Dickinson 0.16; Ottawa 0.10; Oakland 0.10; Muskegon 0.09
+Employment ratio,Macomb,treated,2001,0.00153,-0.02662,Muskegon 0.27; Isabella 0.22; Kalamazoo 0.10; Luce 0.08; Dickinson 0.07; Iron 0.07; Antrim 0.06; St. Clair 0.05
+Employment ratio,Manistee,treated,1997,0.0072,-0.003,Crawford 0.62; Schoolcraft 0.17; Arenac 0.13; Emmet 0.05
+Employment ratio,Montcalm,treated,1997,0.00323,-0.03401,Hillsdale 0.40; Muskegon 0.24; Ogemaw 0.24; Barry 0.06
+Employment ratio,Ontonagon,treated,1997,0.0259,-0.0561,Luce 0.32; Midland 0.30; Clare 0.24; Emmet 0.09
+Employment ratio,Saginaw,treated,1997,0.00188,-0.00201,Oakland 0.26; Leenawee 0.18; Schoolcraft 0.14; Midland 0.10; Ottawa 0.10; Ionia 0.10; Marquette 0.07
+Employment ratio,Wayne,treated,1997,0.00762,-0.01987,Muskegon 0.86; Washtenaw 0.14
+Employment ratio,Alcona,placebo,1997,0.00614,-0.00113,Lake 0.47; Missaukee 0.20; Cass 0.20; Gladwin 0.13
+Employment ratio,Alger,placebo,1997,0.00485,-0.01078,Livingston 0.43; Arenac 0.28; Keweenaw 0.15; Luce 0.08
+Employment ratio,Allegan,placebo,1997,0.00729,0.05651,Kalkaska 0.32; St. Joseph 0.14; Alger 0.12; Baraga 0.10; Keweenaw 0.10; Emmet 0.09; Luce 0.08
+Employment ratio,Alpena,placebo,1997,0.00199,0.01104,Schoolcraft 0.20; Otsego 0.20; Charlevoix 0.16; Emmet 0.13; Mason 0.09; Osceola 0.08; Oakland 0.07; Keweenaw 0.06
+Employment ratio,Antrim,placebo,1997,0.00622,0.03762,Muskegon 0.41; Newaygo 0.37; Presque Isle 0.10; Clare 0.10
+Employment ratio,Arenac,placebo,1997,0.00725,0.03227,Antrim 0.33; Alger 0.27; Ogemaw 0.14; Leelanau 0.09; Ionia 0.06; Schoolcraft 0.05
+Employment ratio,Baraga,placebo,1997,0.00542,0.05222,Delta 0.48; Kalkaska 0.24; Keweenaw 0.12; Clinton 0.08
+Employment ratio,Barry,placebo,1997,0.0034,0.04456,Clinton 0.40; Lake 0.22; Alcona 0.12; Antrim 0.12; Ogemaw 0.08
+Employment ratio,Bay,placebo,1997,0.00125,0.01013,Delta 0.35; Ionia 0.20; Marquette 0.17; Iron 0.07; Baraga 0.06
+Employment ratio,Benzie,placebo,1997,0.00407,0.02973,Muskegon 0.28; Cass 0.27; Hillsdale 0.24; Ogemaw 0.13; Antrim 0.05
+Employment ratio,Branch,placebo,1997,0.00261,0.01595,Muskegon 0.51; Schoolcraft 0.28; Ogemaw 0.21
+Employment ratio,Calhoun,placebo,1997,0.00272,0.00066,Osceola 0.34; Grand Traverse 0.20; Luce 0.14; Kalamazoo 0.14; Charlevoix 0.13
+Employment ratio,Cass,placebo,1997,0.0029,-0.01761,Alcona 0.30; Lake 0.25; Ionia 0.17; Missaukee 0.16; Benzie 0.10
+Employment ratio,Charlevoix,placebo,1997,0.00371,-0.00962,Delta 0.29; Emmet 0.26; Mackinac 0.24; Keweenaw 0.14; Grand Traverse 0.05
+Employment ratio,Cheboygan,placebo,1997,0.00135,-0.01283,Antrim 0.27; Ogemaw 0.17; Isabella 0.11; Branch 0.11; Keweenaw 0.10; Schoolcraft 0.06; Mackinac 0.05
+Employment ratio,Clare,placebo,1997,0.00304,0.0218,Roscommon 0.34; Lake 0.24; Antrim 0.15; Arenac 0.10; Midland 0.09; Luce 0.07
+Employment ratio,Clinton,placebo,1997,0.0052,0.0027,Barry 0.31; Lake 0.21; Tuscola 0.19; Keweenaw 0.17; Osceola 0.05
+Employment ratio,Crawford,placebo,1997,0.00382,0.0288,Newaygo 0.37; Midland 0.27; Presque Isle 0.16; Schoolcraft 0.15
+Employment ratio,Delta,placebo,1997,0.00212,-0.01591,Baraga 0.36; Otsego 0.32; Keweenaw 0.12; Charlevoix 0.11; Iron 0.09
+Employment ratio,Dickinson,placebo,1997,0.01401,0.00911,Otsego 0.66; Emmet 0.14; Wexford 0.09; Alger 0.07
+Employment ratio,Eaton,placebo,1997,0.0043,0.02889,Montmorency 0.35; Monroe 0.23; Oscoda 0.20; Keweenaw 0.10; Iron 0.06; Emmet 0.06
+Employment ratio,Emmet,placebo,1997,0.02528,0.01561,Washtenaw 0.37; Dickinson 0.32; Otsego 0.31
+Employment ratio,Gladwin,placebo,1997,0.00316,-0.05074,Alcona 0.53; Keweenaw 0.16; Monroe 0.12; Cass 0.11; Clinton 0.08
+Employment ratio,Grand Traverse,placebo,1997,0.02141,0.03166,Washtenaw 0.65; Oakland 0.35
+Employment ratio,Hillsdale,placebo,1997,0.00417,0.01069,Benzie 0.34; Osceola 0.23; Ottawa 0.18; Clinton 0.13; Mackinac 0.11
+Employment ratio,Huron,placebo,1997,0.00254,0.02017,Ottawa 0.37; Osceola 0.25; Oscoda 0.08; Keweenaw 0.08; Otsego 0.08; Mackinac 0.06
+Employment ratio,Ionia,placebo,1997,0.00588,-0.02231,Muskegon 0.34; Alcona 0.25; Missaukee 0.17; Cass 0.15; Ogemaw 0.09
+Employment ratio,Iron,placebo,1997,0.00674,0.00597,Eaton 0.32; Tuscola 0.18; Schoolcraft 0.17; Dickinson 0.13; Antrim 0.08; Alcona 0.07
+Employment ratio,Isabella,placebo,1997,0.00377,0.00137,Branch 0.23; Dickinson 0.21; Arenac 0.18; Emmet 0.18; Schoolcraft 0.09; Grand Traverse 0.07
+Employment ratio,Jackson,placebo,1997,0.00088,-0.00829,Muskegon 0.44; Leenawee 0.16; Baraga 0.11; Osceola 0.08; St. Joseph 0.06
+Employment ratio,Kalamazoo,placebo,1997,0.00245,-0.0173,Washtenaw 0.19; Emmet 0.17; Calhoun 0.16; Oakland 0.16; Midland 0.15; Ottawa 0.08
+Employment ratio,Kalkaska,placebo,1997,0.00308,-0.06276,Oscoda 0.46; Baraga 0.31; Midland 0.13
+Employment ratio,Keweenaw,placebo,1997,0.03458,0.08189,Lake 0.56; Oscoda 0.43
+Employment ratio,Lake,placebo,1997,0.02457,-0.01339,Alcona 0.97
+Employment ratio,Lapeer,placebo,1997,0.00233,-0.01024,Alger 0.37; Alcona 0.27; Shiawassee 0.12; Ionia 0.08; Schoolcraft 0.07
+Employment ratio,Leelanau,placebo,1997,0.00656,-0.01034,Arenac 0.31; Eaton 0.28; Kalkaska 0.12; Midland 0.12; Keweenaw 0.11
+Employment ratio,Leenawee,placebo,1997,0.00197,-0.00599,Ottawa 0.25; Muskegon 0.19; Ogemaw 0.19; Lapeer 0.18; Ionia 0.06; Presque Isle 0.06
+Employment ratio,Livingston,placebo,1997,0.00253,0.01129,Alger 0.51; Oceana 0.25; Lake 0.09; Baraga 0.07; Monroe 0.05
+Employment ratio,Luce,placebo,1997,0.01682,-0.14302,Wexford 0.36; Allegan 0.34; Emmet 0.09; Mason 0.09; Alger 0.07; Keweenaw 0.05
+Employment ratio,Mackinac,placebo,1997,0.00743,0.03858,Otsego 0.29; Ottawa 0.26; Oscoda 0.23; Wexford 0.22
+Employment ratio,Marquette,placebo,1997,0.00348,-0.00422,Branch 0.37; Emmet 0.16; Midland 0.14; Van Buren 0.12; Washtenaw 0.07
+Employment ratio,Mason,placebo,1997,0.00472,0.03926,Osceola 0.25; Oscoda 0.23; Mackinac 0.16; Luce 0.08; Washtenaw 0.07; Monroe 0.07; Emmet 0.06
+Employment ratio,Mecosta,placebo,1997,0.00141,-0.01067,Baraga 0.24; Lake 0.13; Mason 0.12; Kalkaska 0.10; Luce 0.09; Schoolcraft 0.08; Mackinac 0.07; Osceola 0.07; Keweenaw 0.06
+Employment ratio,Menominee,placebo,1997,0.00125,-0.0047,Antrim 0.31; Osceola 0.16; Huron 0.13; Marquette 0.10; Wexford 0.10; St. Joseph 0.07; Luce 0.06
+Employment ratio,Midland,placebo,1997,0.00743,-0.01377,Crawford 0.40; Emmet 0.27; Washtenaw 0.21; Kalkaska 0.11
+Employment ratio,Missaukee,placebo,1997,0.00263,0.01122,Lake 0.40; Ionia 0.32; Alcona 0.11; Cass 0.09; Antrim 0.08
+Employment ratio,Monroe,placebo,1997,0.00505,-0.00464,Eaton 0.45; Shiawassee 0.23; Alger 0.18; Lake 0.12
+Employment ratio,Montmorency,placebo,1997,0.00491,-0.00417,Lake 0.39; Eaton 0.32; Oscoda 0.17; Alcona 0.06
+Employment ratio,Muskegon,placebo,1997,0.00494,-0.00877,Branch 0.67; Antrim 0.14; Washtenaw 0.11; Ionia 0.09
+Employment ratio,Newaygo,placebo,1997,0.00243,-0.02758,Lake 0.30; Alcona 0.23; Antrim 0.18; Crawford 0.10; Iron 0.10; Missaukee 0.06
+Employment ratio,Oakland,placebo,1997,0.00651,0.05083,Grand Traverse 0.42; Dickinson 0.23; Washtenaw 0.21; Emmet 0.08; Wexford 0.07
+Employment ratio,Oceana,placebo,1997,0.00104,-0.02068,Livingston 0.38; Tuscola 0.24; Iron 0.17; Presque Isle 0.07; Crawford 0.05
+Employment ratio,Ogemaw,placebo,1997,0.01463,-0.0069,Branch 0.69; Lake 0.21; St. Joseph 0.10
+Employment ratio,Osceola,placebo,1997,0.00607,-0.02102,Hillsdale 0.42; Kalkaska 0.21; Huron 0.18; Clinton 0.10; Mason 0.09
+Employment ratio,Oscoda,placebo,1997,0.01345,-0.02106,Kalkaska 0.48; Montmorency 0.26; Keweenaw 0.25
+Employment ratio,Otsego,placebo,1997,0.00586,-0.01087,Mackinac 0.38; Dickinson 0.32; Grand Traverse 0.13; Emmet 0.11
+Employment ratio,Ottawa,placebo,1997,0.00614,-0.05421,Oakland 0.40; Mackinac 0.32; Hillsdale 0.23
+Employment ratio,Presque Isle,placebo,1997,0.00467,-0.05175,Alcona 0.33; Crawford 0.31; Antrim 0.18; Washtenaw 0.07; Cass 0.07
+Employment ratio,Roscommon,placebo,1997,0.0021,-0.03877,Clare 0.40; Presque Isle 0.16; Shiawassee 0.12; Cass 0.11; Livingston 0.11; Oscoda 0.05
+Employment ratio,Sanilac,placebo,1997,0.00118,-0.03739,Ionia 0.21; Muskegon 0.14; Ogemaw 0.13; Branch 0.11; Dickinson 0.11; Wexford 0.10; Ottawa 0.06; Gladwin 0.05
+Employment ratio,Schoolcraft,placebo,1997,0.00543,-0.02329,Branch 0.64; Iron 0.18; Alcona 0.13; Crawford 0.05
+Employment ratio,Shiawassee,placebo,1997,0.00151,-0.03135,Monroe 0.40; Gladwin 0.17; Antrim 0.15; Cass 0.11; Midland 0.07; Presque Isle 0.07
+Employment ratio,St. Clair,placebo,1997,0.00121,-0.01589,Iron 0.29; Monroe 0.21; Lapeer 0.18; Mason 0.11; Gladwin 0.08; Ottawa 0.08
+Employment ratio,St. Joseph,placebo,1997,0.00519,-0.04149,Ogemaw 0.47; Wexford 0.16; Grand Traverse 0.11; Mackinac 0.08; Huron 0.07; Dickinson 0.06
+Employment ratio,Tuscola,placebo,1997,0.00265,-0.03699,Gladwin 0.34; Hillsdale 0.14; Clinton 0.12; Osceola 0.10; Iron 0.10; Montmorency 0.09; Alcona 0.07
+Employment ratio,Van Buren,placebo,1997,0.00184,-0.0377,Missaukee 0.47; Marquette 0.23; Schoolcraft 0.17; Leelanau 0.06
+Employment ratio,Washtenaw,placebo,1997,0.0343,-0.04386,Grand Traverse 1.00
+Employment ratio,Wexford,placebo,1997,0.00773,0.00437,Oakland 0.43; Mackinac 0.25; Dickinson 0.12; Luce 0.11; Keweenaw 0.10
+Log real income per person,Berrien,treated,1997,0.00202,0.01717,Cass 0.25; Midland 0.18; Hillsdale 0.15; Marquette 0.11; Mecosta 0.10; Washtenaw 0.07; Livingston 0.05; Grand Traverse 0.05
+Log real income per person,Genesee,treated,1997,0.03022,-0.07818,Shiawassee 0.54; Oakland 0.25; Clinton 0.22
+Log real income per person,Gogebic,treated,1997,0.00179,0.00987,Kalkaska 0.26; Keweenaw 0.25; Schoolcraft 0.20; Mecosta 0.10; Baraga 0.08; Cheboygan 0.06
+Log real income per person,Gratiot,treated,1997,0.00823,-0.03012,Muskegon 0.47; Presque Isle 0.20; Missaukee 0.12; Luce 0.07
+Log real income per person,Houghton,treated,1997,0.00499,-0.03536,Crawford 0.42; Iron 0.28; Keweenaw 0.13; Missaukee 0.13
+Log real income per person,Ingham,treated,1997,0.00627,-0.00189,Shiawassee 0.28; Washtenaw 0.28; Branch 0.20; Eaton 0.12; Midland 0.10
+Log real income per person,Iosco,treated,1998,0.01464,2e-05,Luce 0.34; Branch 0.27; Isabella 0.20; Dickinson 0.09; Alger 0.07
+Log real income per person,Kent,treated,1997,0.00498,0.01559,Calhoun 0.45; Washtenaw 0.37; Midland 0.07; Grand Traverse 0.06
+Log real income per person,Macomb,treated,2001,0.01536,-0.01579,Washtenaw 0.37; Branch 0.33; Oakland 0.31
+Log real income per person,Manistee,treated,1997,0.01021,0.01551,Branch 0.52; Leelanau 0.16; Marquette 0.15; Oscoda 0.13
+Log real income per person,Montcalm,treated,1997,0.01489,-0.05213,Ionia 0.45; Ogemaw 0.25; Branch 0.19
+Log real income per person,Ontonagon,treated,1997,0.02024,0.01851,Keweenaw 0.32; St. Joseph 0.24; Mecosta 0.18; Luce 0.15; Gladwin 0.10
+Log real income per person,Saginaw,treated,1997,0.00685,-0.02883,Muskegon 0.65; Oakland 0.15; Shiawassee 0.14; Lapeer 0.06
+Log real income per person,Wayne,treated,1997,0.00663,-0.01078,Washtenaw 0.52; Branch 0.48
+Log real income per person,Alcona,placebo,1997,0.00669,-0.01974,Iron 0.43; Huron 0.13; Mecosta 0.09; Gladwin 0.08; Keweenaw 0.07; Oscoda 0.06
+Log real income per person,Alger,placebo,1997,0.02012,-0.00937,Ogemaw 0.50; Missaukee 0.21; Mecosta 0.14; Keweenaw 0.08; Montmorency 0.07
+Log real income per person,Allegan,placebo,1997,0.002,0.03178,Alger 0.34; St. Joseph 0.12; Oakland 0.10; Barry 0.09; Leelanau 0.09; Livingston 0.09; Midland 0.07; Schoolcraft 0.06; Grand Traverse 0.06
+Log real income per person,Alpena,placebo,1997,0.0022,0.03334,Presque Isle 0.24; Keweenaw 0.16; Washtenaw 0.12; Wexford 0.10; Monroe 0.10; Missaukee 0.09; Bay 0.07; Luce 0.07
+Log real income per person,Antrim,placebo,1997,0.01484,0.04211,Mackinac 0.59; Iron 0.16; Ionia 0.13; Barry 0.12
+Log real income per person,Arenac,placebo,1997,0.00369,0.01495,Branch 0.58; Alcona 0.12; Baraga 0.07; Iron 0.07; Missaukee 0.06
+Log real income per person,Baraga,placebo,1997,0.01333,-0.0274,Lake 0.25; Ogemaw 0.20; Schoolcraft 0.14; Clare 0.14; Keweenaw 0.14; Osceola 0.07; Crawford 0.06
+Log real income per person,Barry,placebo,1997,0.01363,0.03873,Mackinac 0.52; Livingston 0.20; Antrim 0.18
+Log real income per person,Bay,placebo,1997,0.00402,-0.00175,Washtenaw 0.21; Eaton 0.19; Marquette 0.16; Muskegon 0.11; Charlevoix 0.10; Calhoun 0.07; Kalkaska 0.06; Presque Isle 0.06
+Log real income per person,Benzie,placebo,1997,0.0044,0.01081,Mackinac 0.25; Clinton 0.16; Ogemaw 0.15; Livingston 0.14; Montmorency 0.11; Hillsdale 0.09; Crawford 0.06
+Log real income per person,Branch,placebo,1997,0.01808,-0.02268,Arenac 0.58; Muskegon 0.29; Luce 0.07; Ionia 0.05
+Log real income per person,Calhoun,placebo,1997,0.00397,-0.01651,Marquette 0.35; Washtenaw 0.23; Grand Traverse 0.14; Montmorency 0.10; Tuscola 0.08; Midland 0.06
+Log real income per person,Cass,placebo,1997,0.00526,0.04111,Livingston 0.29; Montmorency 0.24; St. Joseph 0.18; Osceola 0.14; Ionia 0.08; Mecosta 0.06
+Log real income per person,Charlevoix,placebo,1997,0.00941,0.02124,Mackinac 0.58; Keweenaw 0.27; Oakland 0.14
+Log real income per person,Cheboygan,placebo,1997,0.00333,0.02421,Antrim 0.31; Alger 0.15; Schoolcraft 0.12; Crawford 0.11; Mackinac 0.10; Lake 0.07; Luce 0.07
+Log real income per person,Clare,placebo,1997,0.00467,0.02502,Missaukee 0.25; Baraga 0.24; Montmorency 0.14; Oscoda 0.12; Branch 0.11; Iron 0.06
+Log real income per person,Clinton,placebo,1997,0.0146,0.03708,Livingston 0.31; Shiawassee 0.30; Antrim 0.24; Barry 0.14
+Log real income per person,Crawford,placebo,1997,0.0071,0.03957,Iron 0.35; Lake 0.27; Oscoda 0.27; Montmorency 0.05
+Log real income per person,Delta,placebo,1997,0.00141,0.01151,Leelanau 0.19; Clinton 0.15; Baraga 0.11; Menominee 0.11; Kalkaska 0.10; Otsego 0.10; Montmorency 0.09; Alger 0.06; Antrim 0.06
+Log real income per person,Dickinson,placebo,1997,0.01373,-0.0094,Emmet 0.51; Otsego 0.29; Ionia 0.10; Menominee 0.09
+Log real income per person,Eaton,placebo,1997,0.00603,-0.02281,Shiawassee 0.54; Oakland 0.18; Grand Traverse 0.14; Leelanau 0.13
+Log real income per person,Emmet,placebo,1997,0.00611,0.04522,Midland 0.50; Dickinson 0.28; Keweenaw 0.14; Luce 0.06
+Log real income per person,Gladwin,placebo,1997,0.00569,0.0436,Missaukee 0.21; Oscoda 0.20; Luce 0.12; Alger 0.12; Menominee 0.12; Presque Isle 0.06; Wexford 0.06; Clare 0.06
+Log real income per person,Grand Traverse,placebo,1997,0.01499,0.0361,Leelanau 0.28; Muskegon 0.26; Oakland 0.20; St. Joseph 0.18; Branch 0.07
+Log real income per person,Hillsdale,placebo,1997,0.00545,-0.01384,Presque Isle 0.29; Osceola 0.16; Huron 0.15; Antrim 0.14; Ionia 0.11; Grand Traverse 0.11
+Log real income per person,Huron,placebo,1997,0.01339,0.02525,Alcona 0.30; Oakland 0.19; Ionia 0.16; Hillsdale 0.10; Oceana 0.09; Barry 0.08
+Log real income per person,Ionia,placebo,1997,0.02628,0.03133,Missaukee 0.47; Branch 0.41; Montmorency 0.09
+Log real income per person,Iron,placebo,1997,0.01114,0.00698,Arenac 0.27; Crawford 0.24; Ionia 0.18; Keweenaw 0.15; Antrim 0.10; Alcona 0.07
+Log real income per person,Isabella,placebo,1997,0.01009,0.00222,Branch 0.45; Presque Isle 0.28; Keweenaw 0.11; Osceola 0.10
+Log real income per person,Jackson,placebo,1997,0.00051,0.00235,Oceana 0.22; Ionia 0.14; Schoolcraft 0.14; Oakland 0.11; Washtenaw 0.09; Leenawee 0.09; Hillsdale 0.08
+Log real income per person,Kalamazoo,placebo,1997,0.00355,-0.00253,Midland 0.43; Washtenaw 0.25; Branch 0.10; Schoolcraft 0.08
+Log real income per person,Kalkaska,placebo,1997,0.01943,-0.04862,Mecosta 0.29; Oscoda 0.26; Keweenaw 0.16; Leelanau 0.15; Lake 0.14
+Log real income per person,Keweenaw,placebo,1997,0.06083,0.03777,Kalkaska 0.55; Charlevoix 0.25; Baraga 0.20
+Log real income per person,Lake,placebo,1997,0.01096,0.04959,Mecosta 0.56; Oscoda 0.24; Baraga 0.12; Kalkaska 0.08
+Log real income per person,Lapeer,placebo,1997,0.0091,0.0233,Shiawassee 0.37; Oakland 0.20; Clinton 0.19; Ionia 0.18; Luce 0.06
+Log real income per person,Leelanau,placebo,1997,0.01636,0.01259,Oakland 0.41; Kalkaska 0.33; Keweenaw 0.16; Mackinac 0.10
+Log real income per person,Leenawee,placebo,1997,0.01147,0.01627,Washtenaw 0.35; Presque Isle 0.18; Ionia 0.14; Roscommon 0.14; Monroe 0.10; Luce 0.09
+Log real income per person,Livingston,placebo,1997,0.007,0.00693,Monroe 0.47; Oakland 0.43; Clinton 0.08
+Log real income per person,Luce,placebo,1997,0.03155,-0.23237,Branch 0.31; St. Joseph 0.24; Leenawee 0.18; Shiawassee 0.15; Isabella 0.08
+Log real income per person,Mackinac,placebo,1997,0.01088,-0.01037,Charlevoix 0.38; Antrim 0.25; Barry 0.21; Mecosta 0.09
+Log real income per person,Marquette,placebo,1997,0.00853,0.00124,Calhoun 0.29; Isabella 0.21; Schoolcraft 0.15; Keweenaw 0.09; Baraga 0.08; Roscommon 0.07; Midland 0.07
+Log real income per person,Mason,placebo,1997,0.00419,0.04073,Kalkaska 0.26; Emmet 0.23; Presque Isle 0.15; Huron 0.15; Alcona 0.08; Mecosta 0.06
+Log real income per person,Mecosta,placebo,1997,0.01753,-0.03307,Lake 0.86; Mackinac 0.06; Osceola 0.05
+Log real income per person,Menominee,placebo,1997,0.00792,-0.03874,Dickinson 0.39; Antrim 0.21; Oscoda 0.17; Clinton 0.10; Kalkaska 0.08
+Log real income per person,Midland,placebo,1997,0.01366,-0.07748,Emmet 0.49; Oakland 0.43; Keweenaw 0.08
+Log real income per person,Missaukee,placebo,1997,0.01333,-0.00973,Alger 0.30; Ionia 0.25; Ogemaw 0.24; Presque Isle 0.19
+Log real income per person,Monroe,placebo,1997,0.00596,-0.00761,Livingston 0.68; Mecosta 0.10; Alger 0.09; Osceola 0.09
+Log real income per person,Montmorency,placebo,1997,0.01465,0.00567,Ionia 0.34; Oscoda 0.31; Alger 0.16; Lake 0.14; Schoolcraft 0.05
+Log real income per person,Muskegon,placebo,1997,0.00492,0.02927,Branch 0.38; Tuscola 0.19; Ionia 0.15; Washtenaw 0.10; Grand Traverse 0.09; Montmorency 0.08
+Log real income per person,Newaygo,placebo,1997,0.00575,-0.00312,Oscoda 0.22; Montmorency 0.19; Leelanau 0.16; Iron 0.11; Leenawee 0.06; Ionia 0.06
+Log real income per person,Oakland,placebo,1997,0.18972,0.27761,Washtenaw 1.00
+Log real income per person,Oceana,placebo,1997,0.00447,-0.06072,Presque Isle 0.34; Roscommon 0.21; Arenac 0.12; Huron 0.10; Branch 0.10; Baraga 0.09
+Log real income per person,Ogemaw,placebo,1997,0.01206,0.02364,Oscoda 0.38; Alger 0.22; Missaukee 0.16; Ionia 0.15; Branch 0.09
+Log real income per person,Osceola,placebo,1997,0.01398,-0.00057,Kalkaska 0.32; Ogemaw 0.26; Mecosta 0.21; Missaukee 0.12; Monroe 0.09
+Log real income per person,Oscoda,placebo,1997,0.10781,-0.17999,Lake 0.98
+Log real income per person,Otsego,placebo,1997,0.00691,0.02306,Dickinson 0.47; Kalkaska 0.14; Leenawee 0.13; Benzie 0.12; Missaukee 0.10
+Log real income per person,Ottawa,placebo,1997,0.0052,-0.04727,Midland 0.25; Oakland 0.21; Presque Isle 0.19; Charlevoix 0.15; Leenawee 0.07; Huron 0.07; Dickinson 0.07
+Log real income per person,Presque Isle,placebo,1997,0.0111,0.00375,Isabella 0.41; Missaukee 0.20; Montmorency 0.20; Mason 0.10
+Log real income per person,Roscommon,placebo,1997,0.00577,-0.03588,Branch 0.35; Ogemaw 0.21; Leenawee 0.17; St. Joseph 0.15; Alger 0.06
+Log real income per person,Sanilac,placebo,1997,0.00117,-0.00603,Huron 0.19; Osceola 0.18; Gladwin 0.12; Menominee 0.11; Oakland 0.11; Missaukee 0.09; Clinton 0.06
+Log real income per person,Schoolcraft,placebo,1997,0.01899,-0.0283,Branch 0.34; Baraga 0.31; Barry 0.13; Marquette 0.12; Keweenaw 0.11
+Log real income per person,Shiawassee,placebo,1997,0.013,-0.03478,Lapeer 0.38; Tuscola 0.24; Eaton 0.20; Oscoda 0.09; Branch 0.06
+Log real income per person,St. Clair,placebo,1997,0.00173,0.03102,Lapeer 0.26; Washtenaw 0.23; Ottawa 0.15; Schoolcraft 0.14; Branch 0.12
+Log real income per person,St. Joseph,placebo,1997,0.01606,-0.01906,Allegan 0.34; Luce 0.20; Grand Traverse 0.16; Roscommon 0.15; Ogemaw 0.10
+Log real income per person,Tuscola,placebo,1997,0.00844,-0.06805,Shiawassee 0.47; Muskegon 0.16; Crawford 0.16; Huron 0.15
+Log real income per person,Van Buren,placebo,1997,0.0025,-0.02208,Leenawee 0.23; Roscommon 0.22; Benzie 0.19; Montmorency 0.15; Lake 0.08; Leelanau 0.06
+Log real income per person,Washtenaw,placebo,1997,0.0096,-0.03564,Oakland 0.70; Branch 0.19; Luce 0.09
+Log real income per person,Wexford,placebo,1997,0.00486,-0.00199,Missaukee 0.28; Monroe 0.22; Presque Isle 0.16; Keweenaw 0.13; Mecosta 0.10; Marquette 0.06; Schoolcraft 0.05
