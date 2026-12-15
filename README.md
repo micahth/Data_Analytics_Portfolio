@@ -8,7 +8,7 @@ Micah Holmquist: data analysis with **SQL, Python, R, Stata and Tableau**.
 |---|---|---|
 | [ICE arrests and detention, 2023–2026](https://github.com/micahth/ice-data) | Reproducible pipeline over 650,000+ records: cleaning, trend analysis, regression with uncertainty, forecasting with backtests, automated tests | Python, pandas, statsmodels, GitHub Actions |
 | [Medicare claims cost and utilization](https://github.com/micahth/claims-cost-utilization) | Health-plan metrics (PMPM, high-cost members, 30-day readmissions, chronic-condition cost) with a Tableau dashboard | DuckDB SQL, Python, Tableau |
-| [Bank account application fraud](Authorized%20Push%20Payment%20Fraud%20and%20Data%20Analytics/README.md) | Cost-sensitive classification with a time-based split and results at the real-world fraud rate | R (random forest, KNN, decision tree) |
+| [Bank account application fraud](https://github.com/micahth/bank-account-fraud) | 1M-row benchmark on the BAF dataset: LightGBM vs. random forest vs. logistic regression, recall at 5% FPR with bootstrap CIs, cost-based thresholds and an age-fairness check | Python, scikit-learn, LightGBM |
 
 ## More projects in this repository
 
