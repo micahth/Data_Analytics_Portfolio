@@ -1,13 +1,13 @@
 # Data Analytics Portfolio
 
-Micah Holmquist: data analysis with **SQL, Python, R, and Stata.**.
+Micah Holmquist: data analysis with **SQL, Python, R, and Stata**.
 
 ## Featured projects
 
 | Project | What it shows | Tools |
 |---|---|---|
-| [ICE arrests and detention, 2023–2026](https://github.com/micahth/ice-data) | Reproducible pipeline over 650,000+ records: cleaning, trend analysis, regression with uncertainty, forecasting with backtests, automated tests | Python, pandas, statsmodels, GitHub Actions |
-| [Medicare claims cost and utilization](https://github.com/micahth/claims-cost-utilization) | Health-plan metrics (PMPM, high-cost members, 30-day readmissions, chronic-condition cost) with a Tableau dashboard | DuckDB SQL, Python, Tableau |
+| [ICE arrests and detention, 2023–2026](https://github.com/micahth/ice-data) · [live dashboard](https://micahth-ice-data.streamlit.app) | Reproducible pipeline over 650,000+ arrest records and detention stays: a staggered-adoption event study of 2025 287(g) agreements, survival analysis of detention stays, state forecasts backtested against a naive baseline, 170+ automated tests and an interactive dashboard | Python, pandas, statsmodels, DuckDB SQL, Streamlit, GitHub Actions |
+| [Medicare claims cost and utilization](https://github.com/micahth/claims-cost-utilization) · [live dashboard](https://micahth.github.io/claims-cost-utilization/dashboard.html) | Health-plan metrics (PMPM, high-cost members, 30-day readmissions, chronic-condition cost) and a next-year high-cost prediction model, with an interactive HTML dashboard | DuckDB SQL, Python, pandas |
 | [Bank account application fraud](https://github.com/micahth/bank-account-fraud) | 1M-row benchmark on the BAF dataset: LightGBM vs. random forest vs. logistic regression, recall at 5% FPR with bootstrap CIs, cost-based thresholds and an age-fairness check | Python, scikit-learn, LightGBM |
 
 ## More projects in this repository
@@ -29,3 +29,7 @@ Each project README gives the question, answer, data source and instructions to 
 ## Data and licensing
 
 The MIT license in this repository covers the **code**. Datasets are third-party or course-supplied and keep their own terms; each project README lists its source.
+
+## How to Cite
+
+Holmquist, M. (2026). *Data analytics portfolio* [Computer software]. GitHub. https://github.com/micahth/Data_Analytics_Portfolio
