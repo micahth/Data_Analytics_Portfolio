@@ -20,11 +20,7 @@ Micah Holmquist: data analysis with **SQL, Python, R, and Stata**.
 
 Each project README gives the question, answer, data source and instructions to reproduce the results.
 
-## Running the R projects
-
-1. Install R (4.x) and the packages listed in each project README.
-2. Set the working directory to the project folder (the scripts use relative paths).
-3. `source()` the script. Outputs go to an `outputs/` folder, which is git-ignored.
+Each project README gives the question, answer, data source and instructions to reproduce the results. The only runnable R code is in the NFL project; see its [Run](Win-Loss%20Percentage%20in%20the%20NFL%20Understanding%20Variables%20Within%20the%20NFL/README.md#run) section.
 
 ## Data and licensing
 
