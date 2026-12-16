@@ -18,8 +18,6 @@ Micah Holmquist: data analysis with **SQL, Python, R, and Stata**.
 | [Renaissance Zones](Renaissance%20Zones%2C%20Economic%20Variables%2C%20and%20Property%20Crime%20in%20the%20Counties%20of%20Michigan/README.md) | Are Michigan tax-incentive zones linked to employment and income, and those to property crime? (2017 thesis, reproduced in Python) | Stata, Python |
 | [NFL win-loss](Win-Loss%20Percentage%20in%20the%20NFL%20Understanding%20Variables%20Within%20the%20NFL/README.md) | Which team statistics are associated with win percentage? (group class project) | R |
 
-Each project README gives the question, answer, data source and instructions to reproduce the results.
-
 Each project README gives the question, answer, data source and instructions to reproduce the results. The only runnable R code is in the NFL project; see its [Run](Win-Loss%20Percentage%20in%20the%20NFL%20Understanding%20Variables%20Within%20the%20NFL/README.md#run) section.
 
 ## Data and licensing
