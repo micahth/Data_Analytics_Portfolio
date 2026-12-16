@@ -7,7 +7,7 @@ Micah Holmquist: data analysis with **SQL, Python, R, and Stata**.
 | Project | What it shows | Tools |
 |---|---|---|
 | [ICE arrests and detention, 2023–2026](https://github.com/micahth/ice-data) · [live dashboard](https://micahth-ice-data.streamlit.app) | Reproducible pipeline over 650,000+ arrest records and detention stays: a staggered-adoption event study of 2025 287(g) agreements, survival analysis of detention stays, state forecasts backtested against a naive baseline, 170+ automated tests and an interactive dashboard | Python, pandas, statsmodels, DuckDB SQL, Streamlit, GitHub Actions |
-| [Medicare claims cost and utilization](https://github.com/micahth/claims-cost-utilization) · [live dashboard](https://micahth.github.io/claims-cost-utilization/dashboard.html) | Health-plan metrics (PMPM, high-cost members, 30-day readmissions, chronic-condition cost) and a next-year high-cost prediction model, with an interactive HTML dashboard | DuckDB SQL, Python, pandas |
+| [Medicare claims cost and utilization](https://github.com/micahth/claims-cost-utilization) · [live dashboard](https://micahth.github.io/claims-cost-utilization/dashboard.html) | Health-plan metrics (PMPM, high-cost members, 30-day readmissions, chronic-condition cost) and a next-year high-cost prediction model, with a static HTML dashboard rebuilt from the query outputs and checked by tests | DuckDB SQL, Python, pandas |
 | [Bank account application fraud](https://github.com/micahth/bank-account-fraud) | 1M-row benchmark on the BAF dataset: LightGBM vs. random forest vs. logistic regression, recall at 5% FPR with bootstrap CIs, cost-based thresholds and an age-fairness check | Python, scikit-learn, LightGBM |
 
 ## More projects in this repository
