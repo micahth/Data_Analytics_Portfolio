@@ -1,9 +1,8 @@
 # Retail SQL analysis
 
 **Status:** The DuckDB pipeline has been run on the repository workbook. The
-Tableau/Power BI dashboard has not yet been built. The old presentation and
-R script should not be used as evidence for this analysis. The tables in
-`results/` are the DuckDB exports.
+old presentation and R script should not be used as evidence for this
+analysis. The tables in `results/` are the DuckDB exports.
 
 ## Reproduce
 
@@ -101,5 +100,6 @@ The figures are retrospective DuckDB results, not current forecasts.
    tests, without claiming the item caused retention.
 
 `results/` provides monthly, cohort, segment, product and country aggregates
-for an eventual dashboard. Do not mix pounds and units on one axis; display
+`results/` provides monthly, cohort, segment, product and country aggregates
+for charting. Do not mix pounds and units on one axis; display
 the gross-sales and partial-period limitations alongside the charts.
