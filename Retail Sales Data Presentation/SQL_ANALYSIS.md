@@ -98,8 +98,7 @@ The figures are retrospective DuckDB results, not current forecasts.
    heart T-light holder) appeared on 1,120 later orders from 407 customers who
    had previously bought the item. Consider availability and replenishment
    tests, without claiming the item caused retention.
-
-`results/` provides monthly, cohort, segment, product and country aggregates
+   
 `results/` provides monthly, cohort, segment, product and country aggregates
 for charting. Do not mix pounds and units on one axis; display
 the gross-sales and partial-period limitations alongside the charts.
